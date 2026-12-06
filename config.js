@@ -8,6 +8,8 @@ window.SITE_CONFIG = {
   firstory: "https://bengbengstory.firstory.cc/",
   // Firstory 會員／贊助頁，例如 "https://xxxx.firstory.cc/join"
   join: "https://bengbengstory.firstory.cc/join",
+  // 「單筆贊助 NT$300」直接結帳連結
+  sponsorCheckout: "https://bengbengstory.firstory.cc/checkout?planId=01a24d90-dd56-fafa-3cbc-82d7274fa7be",
 
   // 收聽平台
   spotify: "",
