@@ -17,15 +17,4 @@ window.SITE_CONFIG = {
 
   // 社群
   instagram: "",
-
-  // 是否在官網顯示「專屬故事」（true＝顯示，false＝隱藏）
-  showCustomStory: false,
-
-  // 客製故事報名表單（例如 Google 表單網址）
-  orderForm: "",
-
-  // 客製故事價格（暫定，可自行修改）
-  customStoryPrice: "NT$ 1,000",
-  // 需提前多久預約
-  customStoryLeadTime: "10 天前",
 };
