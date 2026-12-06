@@ -23,6 +23,6 @@ window.SITE_CONFIG = {
 
   // 客製故事價格（暫定，可自行修改）
   customStoryPrice: "NT$ 1,000",
-  // 製作天數
-  customStoryDays: "7 個工作天",
+  // 需提前多久預約
+  customStoryLeadTime: "10 天前",
 };
