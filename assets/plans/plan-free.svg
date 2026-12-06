@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="2000" viewBox="0 0 3000 2000"><rect width="3000" height="2000" fill="#F9EED9"/>
+<circle cx="1500" cy="1250" r="1050" fill="#FFFFFF"/>
+<circle cx="1720" cy="1420" r="930" fill="#F9EED9"/>
+<path d="M0 1700 Q1500 1480 3000 1700 L3000 2000 L0 2000Z" fill="#8CCB9F"/>
+<path d="M0 1820 Q1500 1640 3000 1820 L3000 2000 L0 2000Z" fill="#6BB38A"/>
+<g>
+<rect x="1450" y="1180" width="100" height="540" fill="#8A6A55"/>
+<path d="M1260 1000 Q1260 840 1420 840 L1580 840 Q1740 840 1740 1000 L1740 1200 L1260 1200Z" fill="#F2654B"/>
+<path d="M1300 1200 L1300 1010 Q1300 900 1420 900 L1440 900" stroke="#E04E36" stroke-width="20" fill="none"/>
+<rect x="1745" y="880" width="30" height="300" rx="12" fill="#3B2F2A"/>
+<path d="M1775 880 L1930 920 L1775 980Z" fill="#F6B93B"/>
+</g><g transform="translate(1180 650) rotate(-14) scale(0.9)"><rect x="-130" y="-85" width="260" height="170" rx="18" fill="#FFFFFF" stroke="#3B2F2A" stroke-width="14"/><path d="M-122 -76 L0 20 L122 -76" stroke="#3B2F2A" stroke-width="14" fill="none" stroke-linejoin="round"/><path transform="translate(-28 -10) scale(0.55)" d="M0 30 C0 -10 50 -10 50 25 C50 -10 100 -10 100 30 C100 65 50 85 50 100 C50 85 0 65 0 30Z" fill="#F28B8B"/></g><g transform="translate(1620 520) rotate(10) scale(1.1)"><rect x="-130" y="-85" width="260" height="170" rx="18" fill="#FFFFFF" stroke="#3B2F2A" stroke-width="14"/><path d="M-122 -76 L0 20 L122 -76" stroke="#3B2F2A" stroke-width="14" fill="none" stroke-linejoin="round"/><path transform="translate(-28 -10) scale(0.55)" d="M0 30 C0 -10 50 -10 50 25 C50 -10 100 -10 100 30 C100 65 50 85 50 100 C50 85 0 65 0 30Z" fill="#F28B8B"/></g><g transform="translate(2050 700) rotate(18) scale(0.8)"><rect x="-130" y="-85" width="260" height="170" rx="18" fill="#FFFFFF" stroke="#3B2F2A" stroke-width="14"/><path d="M-122 -76 L0 20 L122 -76" stroke="#3B2F2A" stroke-width="14" fill="none" stroke-linejoin="round"/><path transform="translate(-28 -10) scale(0.55)" d="M0 30 C0 -10 50 -10 50 25 C50 -10 100 -10 100 30 C100 65 50 85 50 100 C50 85 0 65 0 30Z" fill="#F28B8B"/></g><path transform="translate(950 880) scale(0.9)" d="M0 30 C0 -10 50 -10 50 25 C50 -10 100 -10 100 30 C100 65 50 85 50 100 C50 85 0 65 0 30Z" fill="#F6B93B"/><path transform="translate(2250 520) scale(0.8)" d="M0 30 C0 -10 50 -10 50 25 C50 -10 100 -10 100 30 C100 65 50 85 50 100 C50 85 0 65 0 30Z" fill="#F2654B"/><g transform="translate(330 1127.5) scale(0.9) rotate(-4 520 260)">
+    <!-- 速度線 -->
+    <g stroke="#E8723A" stroke-width="34" stroke-linecap="round" opacity="0.55">
+      <line x1="-200" y1="180" x2="-40" y2="180"/>
+      <line x1="-260" y1="290" x2="-60" y2="290"/>
+      <line x1="-180" y1="400" x2="-40" y2="400"/>
+    </g>
+    <!-- 車身 -->
+    <path d="M40 420 Q20 300 140 270 L330 230 Q420 100 600 100 Q760 100 840 250 L960 280 Q1060 300 1050 420 Z" fill="#F2654B"/>
+    <rect x="30" y="380" width="1030" height="110" rx="55" fill="#E04E36"/>
+    <!-- 車窗 -->
+    <path d="M410 250 Q470 150 590 150 Q700 150 760 250 Z" fill="#BFE6F5"/>
+    <line x1="585" y1="150" x2="585" y2="250" stroke="#F2654B" stroke-width="24"/>
+    <!-- 眼睛和笑臉（車頭） -->
+    <circle cx="930" cy="330" r="34" fill="#3B2F2A"/>
+    <path d="M960 395 Q1000 420 1030 390" stroke="#3B2F2A" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <!-- 輪子 -->
+    <circle cx="250" cy="500" r="125" fill="#3B2F2A"/>
+    <circle cx="250" cy="500" r="55" fill="#FFF4E4"/>
+    <circle cx="840" cy="500" r="125" fill="#3B2F2A"/>
+    <circle cx="840" cy="500" r="55" fill="#FFF4E4"/>
+  </g><g transform="translate(2966.0 950.5) scale(-0.85 0.85)">
+    <!-- 排氣管和煙 -->
+    <rect x="720" y="120" width="50" height="200" rx="20" fill="#3B2F2A"/>
+    <circle cx="760" cy="70" r="45" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="830" cy="10" r="60" fill="#FFFFFF" opacity="0.8"/>
+    <!-- 駕駛艙 -->
+    <rect x="100" y="80" width="420" height="420" rx="50" fill="#F6B93B"/>
+    <rect x="170" y="150" width="280" height="220" rx="30" fill="#BFE6F5"/>
+    <!-- 引擎蓋 -->
+    <rect x="460" y="300" width="460" height="260" rx="60" fill="#F6B93B"/>
+    <rect x="40" y="460" width="900" height="120" rx="50" fill="#E3A21F"/>
+    <!-- 眼睛和笑臉 -->
+    <circle cx="830" cy="390" r="34" fill="#3B2F2A"/>
+    <path d="M800 470 Q840 500 880 465" stroke="#3B2F2A" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <!-- 大後輪 -->
+    <circle cx="250" cy="640" r="230" fill="#3B2F2A"/>
+    <circle cx="250" cy="640" r="105" fill="#6BB38A"/>
+    <circle cx="250" cy="640" r="40" fill="#FFF4E4"/>
+    <!-- 小前輪 -->
+    <circle cx="790" cy="700" r="150" fill="#3B2F2A"/>
+    <circle cx="790" cy="700" r="65" fill="#6BB38A"/>
+    <circle cx="790" cy="700" r="25" fill="#FFF4E4"/>
+  </g></svg>
