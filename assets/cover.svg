@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="3000" viewBox="0 0 3000 3000">
+  <defs>
+    <style>
+      .title { font-family: "Hiragino Maru Gothic ProN", "Heiti TC", "PingFang TC", sans-serif; font-weight: 700; }
+      .sans  { font-family: "Heiti TC", "Hiragino Sans GB", "PingFang TC", sans-serif; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="3000" height="3000" fill="#FFF4E4"/>
+  <circle cx="1500" cy="2050" r="1250" fill="#FFE2C6"/>
+
+  <!-- 星星 -->
+  <g fill="#F6B93B">
+    <path d="M330 1180 l45 95 105 15 -76 74 18 104 -92 -49 -92 49 18 -104 -76 -74 105 -15z"/>
+    <path d="M2620 1120 l35 74 82 12 -59 58 14 81 -72 -38 -72 38 14 -81 -59 -58 82 -12z"/>
+    <path d="M2420 1520 l25 52 57 8 -41 40 10 57 -51 -27 -51 27 10 -57 -41 -40 57 -8z"/>
+    <path d="M560 1650 l22 46 51 7 -37 36 9 51 -45 -24 -45 24 9 -51 -37 -36 51 -7z"/>
+  </g>
+
+  <!-- 標題 -->
+  <text x="1500" y="640" text-anchor="middle" class="title" font-size="560" fill="#3B2F2A"
+        stroke="#FFF4E4" stroke-width="40" paint-order="stroke">蹦蹦慢慢</text>
+  <text x="1500" y="1150" text-anchor="middle" class="title" font-size="400" fill="#E8723A"
+        stroke="#FFF4E4" stroke-width="36" paint-order="stroke">故事屋</text>
+
+  <!-- 標籤 -->
+  <rect x="930" y="1290" width="1140" height="190" rx="95" fill="#6BB38A"/>
+  <text x="1500" y="1424" text-anchor="middle" class="sans" font-size="120" fill="#FFFFFF">車車兄弟說故事</text>
+
+  <!-- 地面 -->
+  <path d="M0 2620 Q1500 2380 3000 2620 L3000 3000 L0 3000 Z" fill="#8CCB9F"/>
+  <path d="M0 2760 Q1500 2540 3000 2760 L3000 3000 L0 3000 Z" fill="#6BB38A"/>
+
+  <!-- 蹦蹦：小跑車（跳起來） -->
+  <g transform="translate(330 1900) rotate(-6 520 260)">
+    <!-- 速度線 -->
+    <g stroke="#E8723A" stroke-width="34" stroke-linecap="round" opacity="0.55">
+      <line x1="-200" y1="180" x2="-40" y2="180"/>
+      <line x1="-260" y1="290" x2="-60" y2="290"/>
+      <line x1="-180" y1="400" x2="-40" y2="400"/>
+    </g>
+    <!-- 車身 -->
+    <path d="M40 420 Q20 300 140 270 L330 230 Q420 100 600 100 Q760 100 840 250 L960 280 Q1060 300 1050 420 Z" fill="#F2654B"/>
+    <rect x="30" y="380" width="1030" height="110" rx="55" fill="#E04E36"/>
+    <!-- 車窗 -->
+    <path d="M410 250 Q470 150 590 150 Q700 150 760 250 Z" fill="#BFE6F5"/>
+    <line x1="585" y1="150" x2="585" y2="250" stroke="#F2654B" stroke-width="24"/>
+    <!-- 眼睛和笑臉（車頭） -->
+    <circle cx="930" cy="330" r="34" fill="#3B2F2A"/>
+    <path d="M960 395 Q1000 420 1030 390" stroke="#3B2F2A" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <!-- 數字 -->
+    <circle cx="250" cy="350" r="70" fill="#FFF4E4"/>
+    <text x="250" y="390" text-anchor="middle" class="sans" font-size="110" fill="#F2654B">1</text>
+    <!-- 輪子 -->
+    <circle cx="250" cy="500" r="125" fill="#3B2F2A"/>
+    <circle cx="250" cy="500" r="55" fill="#FFF4E4"/>
+    <circle cx="840" cy="500" r="125" fill="#3B2F2A"/>
+    <circle cx="840" cy="500" r="55" fill="#FFF4E4"/>
+  </g>
+
+  <!-- 慢慢：小拖拉機 -->
+  <g transform="translate(1650 1760)">
+    <!-- 排氣管和煙 -->
+    <rect x="720" y="120" width="50" height="200" rx="20" fill="#3B2F2A"/>
+    <circle cx="760" cy="70" r="45" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="830" cy="10" r="60" fill="#FFFFFF" opacity="0.8"/>
+    <!-- 駕駛艙 -->
+    <rect x="100" y="80" width="420" height="420" rx="50" fill="#F6B93B"/>
+    <rect x="170" y="150" width="280" height="220" rx="30" fill="#BFE6F5"/>
+    <!-- 引擎蓋 -->
+    <rect x="460" y="300" width="460" height="260" rx="60" fill="#F6B93B"/>
+    <rect x="40" y="460" width="900" height="120" rx="50" fill="#E3A21F"/>
+    <!-- 眼睛和笑臉 -->
+    <circle cx="830" cy="390" r="34" fill="#3B2F2A"/>
+    <path d="M800 470 Q840 500 880 465" stroke="#3B2F2A" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <!-- 大後輪 -->
+    <circle cx="250" cy="640" r="230" fill="#3B2F2A"/>
+    <circle cx="250" cy="640" r="105" fill="#6BB38A"/>
+    <circle cx="250" cy="640" r="40" fill="#FFF4E4"/>
+    <!-- 小前輪 -->
+    <circle cx="790" cy="700" r="150" fill="#3B2F2A"/>
+    <circle cx="790" cy="700" r="65" fill="#6BB38A"/>
+    <circle cx="790" cy="700" r="25" fill="#FFF4E4"/>
+  </g>
+
+  <!-- 底部文字 -->
+  <text x="1500" y="2900" text-anchor="middle" class="sans" font-size="110" fill="#FFFFFF" letter-spacing="8">給 2～4 歲孩子的 Podcast</text>
+</svg>
