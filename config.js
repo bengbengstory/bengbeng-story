@@ -5,9 +5,9 @@
 // ============================================================
 window.SITE_CONFIG = {
   // Firstory 節目網址，例如 "https://xxxx.firstory.cc/"
-  firstory: "",
+  firstory: "https://bengbengstory.firstory.cc/",
   // Firstory 會員／贊助頁，例如 "https://xxxx.firstory.cc/join"
-  join: "",
+  join: "https://bengbengstory.firstory.cc/join",
 
   // 收聽平台
   spotify: "",
