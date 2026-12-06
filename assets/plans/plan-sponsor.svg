@@ -1,18 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="3000" height="2000" viewBox="0 0 3000 2000"><rect width="3000" height="2000" fill="#F9EED9"/>
-<circle cx="1500" cy="1250" r="1050" fill="#FFFFFF"/>
+<circle cx="1500" cy="1250" r="1050" fill="#FFFFFF" opacity="0.7"/>
 <circle cx="1720" cy="1420" r="930" fill="#F9EED9"/>
+
+<rect x="0" y="1560" width="3000" height="440" fill="#D8D2C7"/>
+<rect x="0" y="1560" width="3000" height="26" fill="#C4BDB1"/>
+<g fill="#FFFFFF"><rect x="80" y="1880" width="160" height="26" rx="13"/><rect x="380" y="1880" width="160" height="26" rx="13"/><rect x="680" y="1880" width="160" height="26" rx="13"/><rect x="980" y="1880" width="160" height="26" rx="13"/><rect x="1280" y="1880" width="160" height="26" rx="13"/><rect x="1580" y="1880" width="160" height="26" rx="13"/><rect x="1880" y="1880" width="160" height="26" rx="13"/><rect x="2180" y="1880" width="160" height="26" rx="13"/><rect x="2480" y="1880" width="160" height="26" rx="13"/><rect x="2780" y="1880" width="160" height="26" rx="13"/></g>
+<!-- 價格看板 -->
+<rect x="2560" y="400" width="60" height="1200" fill="#9A938A"/>
+<rect x="2390" y="220" width="400" height="520" rx="40" fill="#E2483C"/>
+<rect x="2420" y="250" width="340" height="120" rx="24" fill="#FFFFFF"/>
+<path d="M2590 270 C2565 300 2552 320 2552 336 A38 38 0 0 0 2628 336 C2628 320 2615 300 2590 270Z" fill="#E2483C"/>
+<rect x="2420" y="400" width="340" height="90" rx="18" fill="#2E3440"/><rect x="2450" y="425" width="170" height="40" rx="10" fill="#F6C343"/>
+<rect x="2420" y="510" width="340" height="90" rx="18" fill="#2E3440"/><rect x="2450" y="535" width="130" height="40" rx="10" fill="#8CCB9F"/>
+<rect x="2420" y="620" width="340" height="90" rx="18" fill="#2E3440"/><rect x="2450" y="645" width="200" height="40" rx="10" fill="#8EC9E8"/>
+<!-- 柱子 -->
+<rect x="300" y="640" width="90" height="960" fill="#EDE8E0"/><rect x="300" y="1180" width="90" height="60" fill="#E2483C"/>
+<rect x="1990" y="640" width="90" height="960" fill="#EDE8E0"/><rect x="1990" y="1180" width="90" height="60" fill="#E2483C"/>
+<!-- 雨棚 -->
+<rect x="150" y="380" width="2080" height="80" rx="20" fill="#FFFFFF"/>
+<rect x="150" y="440" width="2080" height="150" fill="#E2483C"/>
+<rect x="150" y="590" width="2080" height="36" fill="#F6C343"/>
+<rect x="190" y="626" width="2000" height="40" fill="#8A847B"/>
+<g fill="#FFFBE8"><ellipse cx="420" cy="668" rx="70" ry="16"/><ellipse cx="800" cy="668" rx="70" ry="16"/><ellipse cx="1180" cy="668" rx="70" ry="16"/><ellipse cx="1560" cy="668" rx="70" ry="16"/><ellipse cx="1940" cy="668" rx="70" ry="16"/></g>
+<g fill="#FFF6C9" opacity="0.35"><path d="M350 675 L490 675 L590 1100 L250 1100Z"/><path d="M730 675 L870 675 L970 1100 L630 1100Z"/><path d="M1110 675 L1250 675 L1350 1100 L1010 1100Z"/><path d="M1490 675 L1630 675 L1730 1100 L1390 1100Z"/><path d="M1870 675 L2010 675 L2110 1100 L1770 1100Z"/></g>
+<!-- 加油島 -->
+<rect x="440" y="1600" width="560" height="60" fill="#F6C343"/><clipPath id="hz"><rect x="440" y="1600" width="560" height="60"/></clipPath><g clip-path="url(#hz)"><path d="M320 1660 L350 1660 L410 1600 L380 1600Z" fill="#3B2F2A"/><path d="M380 1660 L410 1660 L470 1600 L440 1600Z" fill="#3B2F2A"/><path d="M440 1660 L470 1660 L530 1600 L500 1600Z" fill="#3B2F2A"/><path d="M500 1660 L530 1660 L590 1600 L560 1600Z" fill="#3B2F2A"/><path d="M560 1660 L590 1660 L650 1600 L620 1600Z" fill="#3B2F2A"/><path d="M620 1660 L650 1660 L710 1600 L680 1600Z" fill="#3B2F2A"/><path d="M680 1660 L710 1660 L770 1600 L740 1600Z" fill="#3B2F2A"/><path d="M740 1660 L770 1660 L830 1600 L800 1600Z" fill="#3B2F2A"/><path d="M800 1660 L830 1660 L890 1600 L860 1600Z" fill="#3B2F2A"/><path d="M860 1660 L890 1660 L950 1600 L920 1600Z" fill="#3B2F2A"/><path d="M920 1660 L950 1660 L1010 1600 L980 1600Z" fill="#3B2F2A"/><path d="M980 1660 L1010 1660 L1070 1600 L1040 1600Z" fill="#3B2F2A"/><path d="M1040 1660 L1070 1660 L1130 1600 L1100 1600Z" fill="#3B2F2A"/><path d="M1100 1660 L1130 1660 L1190 1600 L1160 1600Z" fill="#3B2F2A"/></g>
+<rect x="420" y="1560" width="600" height="50" rx="14" fill="#BDB6AA"/>
 <g>
-<rect x="420" y="980" width="400" height="720" rx="60" fill="#6BB38A"/>
-<rect x="400" y="930" width="440" height="110" rx="45" fill="#4E9A70"/>
-<rect x="490" y="1080" width="260" height="170" rx="28" fill="#FFFFFF"/>
-<path d="M620 1120 C590 1160 575 1185 575 1205 A45 45 0 0 0 665 1205 C665 1185 650 1160 620 1120Z" fill="#F6B93B"/>
-<rect x="470" y="1330" width="300" height="60" rx="30" fill="#4E9A70"/>
-<rect x="380" y="1660" width="480" height="70" rx="30" fill="#3B2F2A"/>
-<rect x="820" y="1180" width="70" height="150" rx="25" fill="#3B2F2A"/>
-<path d="M870 1320 C900 1600 1000 1620 1060 1470" stroke="#3B2F2A" stroke-width="34" fill="none" stroke-linecap="round"/>
-<rect x="1035" y="1420" width="90" height="55" rx="20" fill="#3B2F2A" transform="rotate(-20 1080 1447)"/>
-</g><path d="M0 1700 Q1500 1480 3000 1700 L3000 2000 L0 2000Z" fill="#8CCB9F"/>
-<path d="M0 1820 Q1500 1640 3000 1820 L3000 2000 L0 2000Z" fill="#6BB38A"/>
+<rect x="520" y="1010" width="300" height="560" rx="36" fill="#E2483C"/>
+<rect x="520" y="1010" width="300" height="120" rx="36" fill="#C9372D"/>
+<rect x="560" y="1160" width="220" height="130" rx="18" fill="#2E3440"/>
+<rect x="585" y="1190" width="120" height="24" rx="8" fill="#F6C343"/>
+<rect x="585" y="1235" width="80" height="24" rx="8" fill="#8CCB9F"/>
+<rect x="560" y="1320" width="220" height="180" rx="18" fill="#FFFFFF"/>
+<path d="M670 1345 C640 1385 625 1410 625 1430 A45 45 0 0 0 715 1430 C715 1410 700 1385 670 1345Z" fill="#E2483C"/>
+</g>
+<rect x="820" y="1170" width="60" height="140" rx="22" fill="#3B2F2A"/>
+<path d="M850 1300 C880 1600 990 1620 1070 1470" stroke="#3B2F2A" stroke-width="34" fill="none" stroke-linecap="round"/>
+<rect x="1040" y="1420" width="90" height="55" rx="20" fill="#3B2F2A" transform="rotate(-20 1085 1447)"/>
 <g transform="translate(1080 1127.5) scale(0.9) rotate(-4 520 260)">
     <!-- 車身 -->
     <path d="M40 420 Q20 300 140 270 L330 230 Q420 100 600 100 Q760 100 840 250 L960 280 Q1060 300 1050 420 Z" fill="#F2654B"/>
@@ -28,7 +53,7 @@
     <circle cx="250" cy="500" r="55" fill="#FFF4E4"/>
     <circle cx="840" cy="500" r="125" fill="#3B2F2A"/>
     <circle cx="840" cy="500" r="55" fill="#FFF4E4"/>
-  </g><g transform="translate(2846.0 950.5) scale(-0.85 0.85)">
+  </g><g transform="translate(2888.0 994.0) scale(-0.8 0.8)">
     <!-- 排氣管和煙 -->
     <rect x="720" y="120" width="50" height="200" rx="20" fill="#3B2F2A"/>
     <circle cx="760" cy="70" r="45" fill="#FFFFFF" opacity="0.9"/>
@@ -50,4 +75,4 @@
     <circle cx="790" cy="700" r="150" fill="#3B2F2A"/>
     <circle cx="790" cy="700" r="65" fill="#6BB38A"/>
     <circle cx="790" cy="700" r="25" fill="#FFF4E4"/>
-  </g><path transform="translate(1500 760) scale(1.6)" d="M0 30 C0 -10 50 -10 50 25 C50 -10 100 -10 100 30 C100 65 50 85 50 100 C50 85 0 65 0 30Z" fill="#F28B8B"/><path transform="translate(1700 640) scale(1.1)" d="M0 30 C0 -10 50 -10 50 25 C50 -10 100 -10 100 30 C100 65 50 85 50 100 C50 85 0 65 0 30Z" fill="#F2654B"/><path transform="translate(1340 600) scale(0.9)" d="M0 30 C0 -10 50 -10 50 25 C50 -10 100 -10 100 30 C100 65 50 85 50 100 C50 85 0 65 0 30Z" fill="#F6B93B"/></svg>
+  </g><path transform="translate(1430 900) scale(1.4)" d="M0 30 C0 -10 50 -10 50 25 C50 -10 100 -10 100 30 C100 65 50 85 50 100 C50 85 0 65 0 30Z" fill="#F28B8B"/><path transform="translate(1620 800) scale(1.0)" d="M0 30 C0 -10 50 -10 50 25 C50 -10 100 -10 100 30 C100 65 50 85 50 100 C50 85 0 65 0 30Z" fill="#F2654B"/><path transform="translate(1290 780) scale(0.8)" d="M0 30 C0 -10 50 -10 50 25 C50 -10 100 -10 100 30 C100 65 50 85 50 100 C50 85 0 65 0 30Z" fill="#F6B93B"/></svg>

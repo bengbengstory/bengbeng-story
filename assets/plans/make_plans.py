@@ -19,19 +19,54 @@ GROUND='''<path d="M0 1700 Q1500 1480 3000 1700 L3000 2000 L0 2000Z" fill="#8CCB
 <path d="M0 1820 Q1500 1640 3000 1820 L3000 2000 L0 2000Z" fill="#6BB38A"/>
 '''
 GY=1690  # wheels baseline
-# --- 1 加油站 ---
-pump='''<g>
-<rect x="420" y="980" width="400" height="720" rx="60" fill="#6BB38A"/>
-<rect x="400" y="930" width="440" height="110" rx="45" fill="#4E9A70"/>
-<rect x="490" y="1080" width="260" height="170" rx="28" fill="#FFFFFF"/>
-<path d="M620 1120 C590 1160 575 1185 575 1205 A45 45 0 0 0 665 1205 C665 1185 650 1160 620 1120Z" fill="#F6B93B"/>
-<rect x="470" y="1330" width="300" height="60" rx="30" fill="#4E9A70"/>
-<rect x="380" y="1660" width="480" height="70" rx="30" fill="#3B2F2A"/>
-<rect x="820" y="1180" width="70" height="150" rx="25" fill="#3B2F2A"/>
-<path d="M870 1320 C900 1600 1000 1620 1060 1470" stroke="#3B2F2A" stroke-width="34" fill="none" stroke-linecap="round"/>
-<rect x="1035" y="1420" width="90" height="55" rx="20" fill="#3B2F2A" transform="rotate(-20 1080 1447)"/>
-</g>'''
-s1=BASE+pump+GROUND+CAR(1080,GY-625*0.9,lines=False)+TRACTOR(2030,GY-870*0.85)+heart(1500,760,1.6)+heart(1700,640,1.1,"#F2654B")+heart(1340,600,0.9,"#F6B93B")
+# --- 1 加油站（真實加油站配色） ---
+def hazard(x,y,w,h):
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#F6C343"/>'
+    out+=f'<clipPath id="hz"><rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath><g clip-path="url(#hz)">'
+    for i in range(-2,int(w/60)+3):
+        out+=f'<path d="M{x+i*60} {y+h} L{x+i*60+30} {y+h} L{x+i*60+30+h} {y} L{x+i*60+h} {y}Z" fill="#3B2F2A"/>'
+    return out+'</g>'
+def pumpbox(x,y):
+    return f"""<g>
+<rect x="{x}" y="{y}" width="300" height="560" rx="36" fill="#E2483C"/>
+<rect x="{x}" y="{y}" width="300" height="120" rx="36" fill="#C9372D"/>
+<rect x="{x+40}" y="{y+150}" width="220" height="130" rx="18" fill="#2E3440"/>
+<rect x="{x+65}" y="{y+180}" width="120" height="24" rx="8" fill="#F6C343"/>
+<rect x="{x+65}" y="{y+225}" width="80" height="24" rx="8" fill="#8CCB9F"/>
+<rect x="{x+40}" y="{y+310}" width="220" height="180" rx="18" fill="#FFFFFF"/>
+<path d="M{x+150} {y+335} C{x+120} {y+375} {x+105} {y+400} {x+105} {y+420} A45 45 0 0 0 {x+195} {y+420} C{x+195} {y+400} {x+180} {y+375} {x+150} {y+335}Z" fill="#E2483C"/>
+</g>"""
+station=f"""
+<rect x="0" y="1560" width="3000" height="440" fill="#D8D2C7"/>
+<rect x="0" y="1560" width="3000" height="26" fill="#C4BDB1"/>
+<g fill="#FFFFFF">{''.join(f'<rect x="{x}" y="1880" width="160" height="26" rx="13"/>' for x in range(80,3000,300))}</g>
+<!-- 價格看板 -->
+<rect x="2560" y="400" width="60" height="1200" fill="#9A938A"/>
+<rect x="2390" y="220" width="400" height="520" rx="40" fill="#E2483C"/>
+<rect x="2420" y="250" width="340" height="120" rx="24" fill="#FFFFFF"/>
+<path d="M2590 270 C2565 300 2552 320 2552 336 A38 38 0 0 0 2628 336 C2628 320 2615 300 2590 270Z" fill="#E2483C"/>
+<rect x="2420" y="400" width="340" height="90" rx="18" fill="#2E3440"/><rect x="2450" y="425" width="170" height="40" rx="10" fill="#F6C343"/>
+<rect x="2420" y="510" width="340" height="90" rx="18" fill="#2E3440"/><rect x="2450" y="535" width="130" height="40" rx="10" fill="#8CCB9F"/>
+<rect x="2420" y="620" width="340" height="90" rx="18" fill="#2E3440"/><rect x="2450" y="645" width="200" height="40" rx="10" fill="#8EC9E8"/>
+<!-- 柱子 -->
+<rect x="300" y="640" width="90" height="960" fill="#EDE8E0"/><rect x="300" y="1180" width="90" height="60" fill="#E2483C"/>
+<rect x="1990" y="640" width="90" height="960" fill="#EDE8E0"/><rect x="1990" y="1180" width="90" height="60" fill="#E2483C"/>
+<!-- 雨棚 -->
+<rect x="150" y="380" width="2080" height="80" rx="20" fill="#FFFFFF"/>
+<rect x="150" y="440" width="2080" height="150" fill="#E2483C"/>
+<rect x="150" y="590" width="2080" height="36" fill="#F6C343"/>
+<rect x="190" y="626" width="2000" height="40" fill="#8A847B"/>
+<g fill="#FFFBE8">{''.join(f'<ellipse cx="{x}" cy="668" rx="70" ry="16"/>' for x in range(420,2000,380))}</g>
+<g fill="#FFF6C9" opacity="0.35">{''.join(f'<path d="M{x-70} 675 L{x+70} 675 L{x+170} 1100 L{x-170} 1100Z"/>' for x in range(420,2000,380))}</g>
+<!-- 加油島 -->
+{hazard(440,1600,560,60)}
+<rect x="420" y="1560" width="600" height="50" rx="14" fill="#BDB6AA"/>
+{pumpbox(520,1010)}
+<rect x="820" y="1170" width="60" height="140" rx="22" fill="#3B2F2A"/>
+<path d="M850 1300 C880 1600 990 1620 1070 1470" stroke="#3B2F2A" stroke-width="34" fill="none" stroke-linecap="round"/>
+<rect x="1040" y="1420" width="90" height="55" rx="20" fill="#3B2F2A" transform="rotate(-20 1085 1447)"/>
+"""
+s1=BASE.replace('fill="#FFFFFF"/>','fill="#FFFFFF" opacity="0.7"/>',1)+station+CAR(1080,GY-625*0.9,lines=False)+TRACTOR(2120,GY-870*0.8,0.8)+heart(1430,900,1.4)+heart(1620,800,1.0,"#F2654B")+heart(1290,780,0.8,"#F6B93B")
 # --- 2 信箱 ---
 mail='''<g>
 <rect x="1450" y="1180" width="100" height="540" fill="#8A6A55"/>
