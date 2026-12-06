@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="660 -120 280 280" width="280" height="280">
+  <defs>
+    <style>
+      .title { font-family: "Wawati TC", "Hiragino Maru Gothic ProN", sans-serif; }
+      .sans  { font-family: "Heiti TC", "Hiragino Sans GB", "PingFang TC", sans-serif; font-weight: 700; }
+    </style>
+  </defs>
+<circle cx="760" cy="70" r="45" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="830" cy="10" r="60" fill="#FFFFFF" opacity="0.8"/>
+</svg>

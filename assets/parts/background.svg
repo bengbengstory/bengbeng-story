@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3000 3000" width="3000" height="3000">
+  <defs>
+    <style>
+      .title { font-family: "Wawati TC", "Hiragino Maru Gothic ProN", sans-serif; }
+      .sans  { font-family: "Heiti TC", "Hiragino Sans GB", "PingFang TC", sans-serif; font-weight: 700; }
+    </style>
+  </defs>
+<rect width="3000" height="3000" fill="#FFF4E4"/></svg>

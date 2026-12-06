@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -20 1100 1000" width="1100" height="1000">
+  <defs>
+    <style>
+      .title { font-family: "Wawati TC", "Hiragino Maru Gothic ProN", sans-serif; }
+      .sans  { font-family: "Heiti TC", "Hiragino Sans GB", "PingFang TC", sans-serif; font-weight: 700; }
+    </style>
+  </defs>
+
+    <!-- 排氣管和煙 -->
+    <rect x="720" y="120" width="50" height="200" rx="20" fill="#3B2F2A"/>
+        <!-- 駕駛艙 -->
+    <rect x="100" y="80" width="420" height="420" rx="50" fill="#F6B93B"/>
+    <rect x="170" y="150" width="280" height="220" rx="30" fill="#BFE6F5"/>
+    <!-- 引擎蓋 -->
+    <rect x="460" y="300" width="460" height="260" rx="60" fill="#F6B93B"/>
+    <rect x="40" y="460" width="900" height="120" rx="50" fill="#E3A21F"/>
+    <!-- 眼睛和笑臉 -->
+    <circle cx="830" cy="390" r="34" fill="#3B2F2A"/>
+    <path d="M800 470 Q840 500 880 465" stroke="#3B2F2A" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <!-- 大後輪 -->
+    <circle cx="250" cy="640" r="230" fill="#3B2F2A"/>
+    <circle cx="250" cy="640" r="105" fill="#6BB38A"/>
+    <circle cx="250" cy="640" r="40" fill="#FFF4E4"/>
+    <!-- 小前輪 -->
+    <circle cx="790" cy="700" r="150" fill="#3B2F2A"/>
+    <circle cx="790" cy="700" r="65" fill="#6BB38A"/>
+    <circle cx="790" cy="700" r="25" fill="#FFF4E4"/>
+  </svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -90 3000 1920" width="3000" height="1920">
+  <defs>
+    <style>
+      .title { font-family: "Wawati TC", "Hiragino Maru Gothic ProN", sans-serif; }
+      .sans  { font-family: "Heiti TC", "Hiragino Sans GB", "PingFang TC", sans-serif; font-weight: 700; }
+    </style>
+  </defs>
+  <!-- 標題（娃娃體＋加粗描邊＋白框＋咖啡色陰影） -->
+    <g transform="translate(560 560) rotate(-8)">
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="128" stroke-linejoin="round" transform="translate(0 29)">蹦</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="128" stroke-linejoin="round">蹦</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#F2654B" stroke="#F2654B" stroke-width="35" stroke-linejoin="round">蹦</text>
+    </g>
+    <g transform="translate(1180 470) rotate(6)">
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="128" stroke-linejoin="round" transform="translate(0 29)">蹦</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="128" stroke-linejoin="round">蹦</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#F28B54" stroke="#F28B54" stroke-width="35" stroke-linejoin="round">蹦</text>
+    </g>
+    <g transform="translate(1820 600) rotate(-3)">
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="128" stroke-linejoin="round" transform="translate(0 29)">慢</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="128" stroke-linejoin="round">慢</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#E3A21F" stroke="#E3A21F" stroke-width="35" stroke-linejoin="round">慢</text>
+    </g>
+    <g transform="translate(2440 600) rotate(3)">
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="128" stroke-linejoin="round" transform="translate(0 29)">慢</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="128" stroke-linejoin="round">慢</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#6BB38A" stroke="#6BB38A" stroke-width="35" stroke-linejoin="round">慢</text>
+    </g>
+    <g transform="translate(900 1250) rotate(-4)">
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="112" stroke-linejoin="round" transform="translate(0 25)">故</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="112" stroke-linejoin="round">故</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#E8723A" stroke="#E8723A" stroke-width="31" stroke-linejoin="round">故</text>
+    </g>
+    <g transform="translate(1500 1230) rotate(0)">
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="112" stroke-linejoin="round" transform="translate(0 25)">事</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="112" stroke-linejoin="round">事</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#E8723A" stroke="#E8723A" stroke-width="31" stroke-linejoin="round">事</text>
+    </g>
+    <g transform="translate(2100 1250) rotate(4)">
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="112" stroke-linejoin="round" transform="translate(0 25)">屋</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="112" stroke-linejoin="round">屋</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#E8723A" stroke="#E8723A" stroke-width="31" stroke-linejoin="round">屋</text>
+    </g>
+
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2490 3000 510" width="3000" height="510">
+  <defs>
+    <style>
+      .title { font-family: "Wawati TC", "Hiragino Maru Gothic ProN", sans-serif; }
+      .sans  { font-family: "Heiti TC", "Hiragino Sans GB", "PingFang TC", sans-serif; font-weight: 700; }
+    </style>
+  </defs>
+  <!-- 地面 -->
+  <path d="M0 2620 Q1500 2380 3000 2620 L3000 3000 L0 3000 Z" fill="#8CCB9F"/>
+  <path d="M0 2760 Q1500 2540 3000 2760 L3000 3000 L0 3000 Z" fill="#6BB38A"/>
+
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="403 753 994 1028" width="994" height="1028">
+  <defs>
+    <style>
+      .title { font-family: "Wawati TC", "Hiragino Maru Gothic ProN", sans-serif; }
+      .sans  { font-family: "Heiti TC", "Hiragino Sans GB", "PingFang TC", sans-serif; font-weight: 700; }
+    </style>
+  </defs>
+    <g transform="translate(900 1250) rotate(-4)">
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="112" stroke-linejoin="round" transform="translate(0 25)">故</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="112" stroke-linejoin="round">故</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#E8723A" stroke="#E8723A" stroke-width="31" stroke-linejoin="round">故</text>
+    </g>
+</svg>

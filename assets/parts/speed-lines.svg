@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-400 0 560 600" width="560" height="600">
+  <defs>
+    <style>
+      .title { font-family: "Wawati TC", "Hiragino Maru Gothic ProN", sans-serif; }
+      .sans  { font-family: "Heiti TC", "Hiragino Sans GB", "PingFang TC", sans-serif; font-weight: 700; }
+    </style>
+  </defs>
+<g transform="rotate(-6 520 260)">    <!-- 速度線 -->
+    <g stroke="#E8723A" stroke-width="34" stroke-linecap="round" opacity="0.55">
+      <line x1="-200" y1="180" x2="-40" y2="180"/>
+      <line x1="-260" y1="290" x2="-60" y2="290"/>
+      <line x1="-180" y1="400" x2="-40" y2="400"/>
+    </g>
+</g></svg>
