@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="3000" height="3000" viewBox="0 0 3000 3000">
   <defs>
     <style>
-      .title { font-family: "Hiragino Maru Gothic ProN", "Heiti TC", "PingFang TC", sans-serif; font-weight: 700; }
+      .title { font-family: "Wawati TC", "Hiragino Maru Gothic ProN", sans-serif; }
       .sans  { font-family: "Heiti TC", "Hiragino Sans GB", "PingFang TC", sans-serif; font-weight: 700; }
     </style>
   </defs>
@@ -18,15 +18,42 @@
     <path d="M560 1650 l22 46 51 7 -37 36 9 51 -45 -24 -45 24 9 -51 -37 -36 51 -7z"/>
   </g>
 
-  <!-- 標題 -->
-  <text x="1500" y="640" text-anchor="middle" class="title" font-size="560" fill="#3B2F2A"
-        stroke="#FFF4E4" stroke-width="40" paint-order="stroke">蹦蹦慢慢</text>
-  <text x="1500" y="1150" text-anchor="middle" class="title" font-size="400" fill="#E8723A"
-        stroke="#FFF4E4" stroke-width="36" paint-order="stroke">故事屋</text>
-
-  <!-- 標籤 -->
-  <rect x="930" y="1290" width="1140" height="190" rx="95" fill="#6BB38A"/>
-  <text x="1500" y="1424" text-anchor="middle" class="sans" font-size="120" fill="#FFFFFF">車車兄弟說故事</text>
+  <!-- 標題（娃娃體＋加粗描邊＋白框＋咖啡色陰影） -->
+    <g transform="translate(560 560) rotate(-8)">
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="128" stroke-linejoin="round" transform="translate(0 29)">蹦</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="128" stroke-linejoin="round">蹦</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#F2654B" stroke="#F2654B" stroke-width="35" stroke-linejoin="round">蹦</text>
+    </g>
+    <g transform="translate(1180 470) rotate(6)">
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="128" stroke-linejoin="round" transform="translate(0 29)">蹦</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="128" stroke-linejoin="round">蹦</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#F28B54" stroke="#F28B54" stroke-width="35" stroke-linejoin="round">蹦</text>
+    </g>
+    <g transform="translate(1820 600) rotate(-3)">
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="128" stroke-linejoin="round" transform="translate(0 29)">慢</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="128" stroke-linejoin="round">慢</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#E3A21F" stroke="#E3A21F" stroke-width="35" stroke-linejoin="round">慢</text>
+    </g>
+    <g transform="translate(2440 600) rotate(3)">
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="128" stroke-linejoin="round" transform="translate(0 29)">慢</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="128" stroke-linejoin="round">慢</text>
+      <text x="0" y="230" text-anchor="middle" class="title" font-size="640" fill="#6BB38A" stroke="#6BB38A" stroke-width="35" stroke-linejoin="round">慢</text>
+    </g>
+    <g transform="translate(900 1250) rotate(-4)">
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="112" stroke-linejoin="round" transform="translate(0 25)">故</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="112" stroke-linejoin="round">故</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#E8723A" stroke="#E8723A" stroke-width="31" stroke-linejoin="round">故</text>
+    </g>
+    <g transform="translate(1500 1230) rotate(0)">
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="112" stroke-linejoin="round" transform="translate(0 25)">事</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="112" stroke-linejoin="round">事</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#E8723A" stroke="#E8723A" stroke-width="31" stroke-linejoin="round">事</text>
+    </g>
+    <g transform="translate(2100 1250) rotate(4)">
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#3B2F2A" stroke="#3B2F2A" stroke-width="112" stroke-linejoin="round" transform="translate(0 25)">屋</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="112" stroke-linejoin="round">屋</text>
+      <text x="0" y="202" text-anchor="middle" class="title" font-size="560" fill="#E8723A" stroke="#E8723A" stroke-width="31" stroke-linejoin="round">屋</text>
+    </g>
 
   <!-- 地面 -->
   <path d="M0 2620 Q1500 2380 3000 2620 L3000 3000 L0 3000 Z" fill="#8CCB9F"/>
@@ -49,9 +76,6 @@
     <!-- 眼睛和笑臉（車頭） -->
     <circle cx="930" cy="330" r="34" fill="#3B2F2A"/>
     <path d="M960 395 Q1000 420 1030 390" stroke="#3B2F2A" stroke-width="18" fill="none" stroke-linecap="round"/>
-    <!-- 數字 -->
-    <circle cx="250" cy="350" r="70" fill="#FFF4E4"/>
-    <text x="250" y="390" text-anchor="middle" class="sans" font-size="110" fill="#F2654B">1</text>
     <!-- 輪子 -->
     <circle cx="250" cy="500" r="125" fill="#3B2F2A"/>
     <circle cx="250" cy="500" r="55" fill="#FFF4E4"/>
@@ -84,6 +108,4 @@
     <circle cx="790" cy="700" r="25" fill="#FFF4E4"/>
   </g>
 
-  <!-- 底部文字 -->
-  <text x="1500" y="2900" text-anchor="middle" class="sans" font-size="110" fill="#FFFFFF" letter-spacing="8">給 2～4 歲孩子的 Podcast</text>
 </svg>
