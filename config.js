@@ -22,7 +22,7 @@ window.SITE_CONFIG = {
   orderForm: "",
 
   // 客製故事價格（暫定，可自行修改）
-  customStoryPrice: "NT$ 1,200",
+  customStoryPrice: "NT$ 1,000",
   // 製作天數
   customStoryDays: "7 個工作天",
 };

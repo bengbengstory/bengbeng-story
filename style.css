@@ -235,3 +235,14 @@ a { color: inherit; }
   .steps { grid-template-columns: 1fr 1fr; }
   .nav nav { display: none; }
 }
+
+/* ---------- 主持兄弟與單元 ---------- */
+.cards.four { grid-template-columns: repeat(4, 1fr); }
+.role { font-weight: 700; color: var(--green) !important; margin: -4px 0 8px !important; }
+.tagline { text-align: center; margin: 28px auto 0; font-weight: 700; color: var(--accent-dark); }
+.text-link { display: inline-block; margin-top: 10px; color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+.cards.four .card { text-align: left; }
+.cards.four .avatar { margin: 0 0 8px; width: 64px; height: 64px; font-size: 2.2rem; background: var(--bg); }
+.section.tinted .card .avatar { background: var(--bg); }
+@media (max-width: 1000px) { .cards.four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .cards.four { grid-template-columns: 1fr; } }
