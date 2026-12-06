@@ -18,6 +18,9 @@ window.SITE_CONFIG = {
   // 社群
   instagram: "",
 
+  // 是否在官網顯示「專屬故事」（true＝顯示，false＝隱藏）
+  showCustomStory: false,
+
   // 客製故事報名表單（例如 Google 表單網址）
   orderForm: "",
 
