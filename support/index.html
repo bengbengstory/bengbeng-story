@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>加油站・加入會員｜蹦蹦慢慢故事屋</title>
+  <meta name="description" content="加入蹦蹦慢慢故事屋：免費追蹤新故事，或贊助 NT$300 幫故事屋加油。">
+  <meta property="og:title" content="加油站・加入會員｜蹦蹦慢慢故事屋">
+  <meta property="og:description" content="給 2～4 歲孩子的說故事 Podcast，每集一個溫暖的新故事。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bengbengstory.com/support/">
+  <meta property="og:image" content="https://bengbengstory.com/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=7">
+</head>
+<body>
+
+  <header class="nav">
+    <a class="brand" href="../"><img src="../assets/favicon.png" alt="" width="32" height="32"> 蹦蹦慢慢故事屋</a>
+    <nav>
+      <a href="../">故事屋</a>
+      <a href="../treasure/">百寶箱<span class="nav-badge">免費</span></a>
+      <a href="../about/">認識我們</a>
+      <a href="../support/" aria-current="page">加油站</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="section page-head">
+      <p class="eyebrow">加油站</p>
+      <h1>幫故事屋加油</h1>
+      <p class="section-lead">追蹤新故事，或請蹦蹦和慢慢加一次油，都是給故事屋最好的支持。</p>
+    </section>
+    <section class="section tinted">
+      <p class="section-lead">故事屋是一位家長，帶著家裡兩個小車迷，一集一集錄出來的。謝謝你願意支持我們！</p>
+      <div class="plans">
+        <article class="plan">
+          <img src="../assets/plans/plan-free.png" alt="蹦蹦和慢慢在信箱旁收信" width="1200" height="800">
+          <div class="plan-body">
+            <h3>免費會員</h3>
+            <p class="tier-price">免費</p>
+            <p>新故事上線時，蹦蹦和慢慢會第一時間把通知送到你的信箱！📮 不用花一毛錢，就能和孩子一起追蹤每一集新故事。</p>
+            <a class="btn ghost" data-link="join" href="#">免費追蹤</a>
+          </div>
+        </article>
+        <article class="plan highlight">
+          <img src="../assets/plans/plan-sponsor.png" alt="蹦蹦在加油站加油，慢慢在後面排隊" width="1200" height="800">
+          <div class="plan-body">
+            <h3>純贊助故事屋，進加油站！</h3>
+            <p class="tier-price">NT$ 300</p>
+            <p>到故事屋加油站，幫蹦蹦和慢慢加油！⛽ 你的每一份支持，都會變成下一個故事。</p>
+            <a class="btn primary" data-link="sponsorCheckout" href="#">單筆贊助</a>
+          </div>
+        </article>
+      </div>
+      <p class="tagline">💛 想聽什麼故事？孩子最近迷上哪一台車？歡迎寫信告訴我們，說不定就會變成下一集的故事！<br><a href="mailto:hello@bengbengstory.com">hello@bengbengstory.com</a></p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>🏎️🚜 蹦蹦慢慢故事屋</p>
+    <p>
+      <a href="mailto:hello@bengbengstory.com">hello@bengbengstory.com</a> ·
+      <a data-link="instagram" href="#">Instagram</a> ·
+      <a data-link="firstory" href="#">Firstory</a>
+    </p>
+    <p class="small">喜歡我們的故事嗎？到 Apple Podcasts 給我們五顆星吧！</p>
+    <p class="small">© <span id="year"></span> 蹦蹦慢慢故事屋</p>
+  </footer>
+
+  <script src="../config.js?v=2"></script>
+  <script>
+    (function () {
+      var cfg = window.SITE_CONFIG || {};
+      document.querySelectorAll('[data-link]').forEach(function (el) {
+        var url = cfg[el.dataset.link];
+        if (url) {
+          el.href = url;
+          el.target = '_blank';
+          el.rel = 'noopener';
+        } else {
+          el.classList.add('soon');
+          el.removeAttribute('href');
+          el.setAttribute('aria-disabled', 'true');
+          el.title = '即將上線';
+        }
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

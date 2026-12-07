@@ -286,3 +286,9 @@ a { color: inherit; }
   border-radius: 999px;
   vertical-align: 2px;
 }
+
+/* 首頁入口卡片 */
+a.card.entry { text-decoration: none; display: flex; flex-direction: column; gap: 6px; text-align: left; border: 1px solid #ececec; transition: transform 0.15s, box-shadow 0.15s; }
+a.card.entry:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+a.card.entry h3 { margin: 0; }
+.entry-go { margin-top: auto; padding-top: 10px; color: var(--accent-dark); font-weight: 700; }
