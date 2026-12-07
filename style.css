@@ -400,3 +400,66 @@ a.card.entry h3 { margin: 0; }
   .sign { padding: 8px 14px; font-size: 0.92rem; margin-bottom: 22px; }
   .sign::before { height: 22px; }
 }
+
+/* =========================================================
+   認識我們：故事屋場景風格（v9）
+   ========================================================= */
+.scene-sm { padding-top: 56px; }
+.scene-h1 { margin: 4px 0 10px; font-size: clamp(2rem, 5vw, 2.8rem); color: var(--accent-dark); }
+.hill-sm { height: 120px; margin-top: 8px; }
+.home .scene-sm { background: radial-gradient(ellipse 60% 85% at 50% 30%, #fff 0 55%, transparent 55.4%), #F9EED9; }
+
+.bros { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; max-width: 820px; margin: 0 auto; }
+.bro {
+  background: #fff; color: var(--ink); border-radius: 22px; padding: 26px 28px 28px;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.1); border-top: 14px solid var(--accent); text-align: center;
+}
+.bro-yellow { border-top-color: #F6C445; }
+.bro img { display: block; height: 110px; width: auto; max-width: 100%; margin: 0 auto 10px; object-fit: contain; }
+.bro h3 { margin: 0; font-size: 1.3rem; }
+.bro-tag { display: inline-block; margin: 6px 0 10px; padding: 1px 12px; border-radius: 8px; background: #EAF5EE; color: #3f8a5f; font-weight: 700; font-size: 0.9rem; }
+.bro p:last-child { margin: 0; color: var(--muted); text-align: left; }
+.bubbles { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 40px; margin: 36px auto 0; }
+.bubble {
+  position: relative; margin: 0; padding: 10px 20px; border-radius: 18px;
+  background: #fff; color: var(--accent-dark); font-weight: 800;
+}
+.bubble::after {
+  content: ""; position: absolute; left: 28px; bottom: -10px;
+  border: 10px solid transparent; border-top-color: #fff; border-bottom: 0;
+}
+
+.cream-sec { background: #F9EED9; padding: 64px 6vw 8px; text-align: center; }
+.cream-sec h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin: 0 0 8px; }
+.cream-sec .houses { margin-bottom: 40px; }
+.note {
+  display: flex; gap: 22px; align-items: flex-start; text-align: left;
+  max-width: 820px; margin: 0 auto; padding: 28px 32px;
+  background: #fff; border-radius: 22px; border: 3px dashed #F0B9A9;
+}
+.note h2 { font-size: 1.25rem; margin: 0 0 8px; text-align: left; }
+.note p { margin: 0 0 8px; color: var(--muted); }
+.note-mic { flex-shrink: 0; width: 72px; height: 72px; display: grid; place-items: center; font-size: 2.2rem; border-radius: 50%; background: #F9EED9; }
+.house-icon { font-size: 2rem; line-height: 1; }
+
+@media (max-width: 820px) {
+  .bros { grid-template-columns: 1fr; max-width: 420px; }
+  .hill-sm { height: 80px; }
+}
+@media (max-width: 560px) {
+  .note { flex-direction: column; align-items: center; text-align: center; padding: 24px 20px; }
+  .note h2 { text-align: center; }
+}
+
+/* ---------- 內頁共用：故事屋場景（v9） ---------- */
+.home .btn { border-radius: 14px; box-shadow: 0 4px 0 rgba(0,0,0,0.12); }
+.home .btn.primary { box-shadow: 0 4px 0 var(--accent-dark); }
+.home .btn.primary:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--accent-dark); }
+.home .btn.ghost { background: #fff; }
+.meadow .section-lead { color: #fff; opacity: 0.92; }
+.meadow .res-card, .meadow .res-tips, .meadow .plan { border: 0; box-shadow: 0 6px 0 rgba(0,0,0,0.1); color: var(--ink); text-align: left; }
+.meadow .plan.highlight { outline: 4px solid #F6C445; }
+.meadow-note { color: #fff !important; }
+.meadow-note a { color: #fff; }
+.road-end { margin: 48px -6vw 0; }
+.cream-sec.road-only { padding: 0; }
