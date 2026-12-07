@@ -18,5 +18,5 @@ window.SITE_CONFIG = {
   youtube: "",
 
   // 社群
-  instagram: "https://www.instagram.com/bengbengstory/",
+  instagram: "https://www.instagram.com/bengbeng.story/",
 };
