@@ -24,7 +24,9 @@ jobs:
           TH: ${{ secrets.THREADS_ACCESS_TOKEN }}
         run: |
           T=https://graph.threads.net/v1.0
+          echo "權杖長度：${#TH}"
+          TH=$(printf %s "$TH" | tr -d '[:space:]')
           echo "== Threads 帳號 =="
-          curl -s "$T/me?fields=id,username,name&access_token=$TH" | jq .
+          curl -sS -G "$T/me" --data-urlencode "fields=id,username,name" --data-urlencode "access_token=$TH"; echo
           echo "== Threads 發文額度 =="
-          curl -s "$T/me/threads_publishing_limit?fields=quota_usage,config&access_token=$TH" | jq -c .
+          curl -sS -G "$T/me/threads_publishing_limit" --data-urlencode "fields=quota_usage,config" --data-urlencode "access_token=$TH"; echo
