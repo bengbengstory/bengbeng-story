@@ -12,7 +12,7 @@ window.SITE_CONFIG = {
   sponsorCheckout: "https://bengbengstory.firstory.cc/checkout?planId=01a24d90-dd56-fafa-3cbc-82d7274fa7be",
 
   // 收聽平台
-  spotify: "",
+  spotify: "https://open.spotify.com/show/4suPO1zJinu50XdU740kb0",
   apple: "",
   kkbox: "",
   youtube: "https://www.youtube.com/@bengbengstory",
