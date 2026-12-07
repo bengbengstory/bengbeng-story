@@ -1,16 +1,16 @@
 [hidden] { display: none !important; }
 
 :root {
-  --bg: #FCF6EA;
-  --tint: #F7EAD3;
-  --ink: #3b2f2a;
-  --muted: #7a6a60;
+  --bg: #ffffff;
+  --tint: #F6F7F8;
+  --ink: #222222;
+  --muted: #666666;
   --accent: #F0624D;
   --accent-dark: #D84A36;
   --green: #6bb38a;
   --card: #ffffff;
   --radius: 22px;
-  --shadow: 0 6px 20px rgba(120, 80, 40, 0.08);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
 
 * { box-sizing: border-box; }
@@ -37,9 +37,9 @@ a { color: inherit; }
   align-items: center;
   gap: 16px;
   padding: 14px 6vw;
-  background: rgba(255, 249, 240, 0.92);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid #f1e2d0;
+  border-bottom: 1px solid #eeeeee;
 }
 .brand { font-weight: 800; text-decoration: none; font-size: 1.1rem; white-space: nowrap; }
 .nav nav { display: flex; gap: 20px; flex-wrap: wrap; }
@@ -186,7 +186,7 @@ a { color: inherit; }
 .hero-art img {
   display: block; width: 100%; height: auto;
   border-radius: 28px;
-  box-shadow: 0 18px 40px rgba(120, 80, 40, 0.18);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
   transform: rotate(2deg);
 }
 
@@ -228,3 +228,6 @@ a { color: inherit; }
   .plans { grid-template-columns: 1fr; }
   .hero-art img { transform: none; }
 }
+
+/* ---------- 白底版：卡片加細框 ---------- */
+.card, .plan { border: 1px solid #ececec; }
