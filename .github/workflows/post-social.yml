@@ -1,0 +1,82 @@
+name: 發社群貼文
+# 手動執行：讀 social/<post>.json（instagram / facebook / threads / image），發到選定的平台。
+on:
+  workflow_dispatch:
+    inputs:
+      post:
+        description: "貼文檔名（social/ 底下，不含 .json），例如 ep01"
+        required: true
+      platforms:
+        description: "要發的平台，用逗號分隔：instagram,facebook,threads"
+        required: true
+        default: "instagram,facebook,threads"
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      G: https://graph.facebook.com/v21.0
+      T: https://graph.threads.net/v1.0
+      POST_FILE: social/${{ inputs.post }}.json
+      PLATFORMS: ${{ inputs.platforms }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 確認圖片可公開讀取
+        run: |
+          set -e
+          IMG=$(jq -r .image "$POST_FILE")
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$IMG")
+          echo "圖片 $IMG → $code"
+          test "$code" = 200
+
+      - name: Instagram
+        if: contains(inputs.platforms, 'instagram')
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: |
+          set -e
+          IMG=$(jq -r .image "$POST_FILE"); CAP=$(jq -r .instagram "$POST_FILE")
+          cid=$(curl -sS -X POST "$G/$IG_USER_ID/media" --data-urlencode "image_url=$IMG" --data-urlencode "caption=$CAP" --data-urlencode "access_token=$TOKEN" | jq -r '.id // empty')
+          test -n "$cid" || { echo "建立 IG 容器失敗"; exit 1; }
+          for i in $(seq 1 20); do
+            st=$(curl -sS -G "$G/$cid" --data-urlencode "fields=status_code" --data-urlencode "access_token=$TOKEN" | jq -r .status_code)
+            echo "IG 容器狀態：$st"; [ "$st" = FINISHED ] && break; [ "$st" = ERROR ] && exit 1; sleep 5
+          done
+          mid=$(curl -sS -X POST "$G/$IG_USER_ID/media_publish" --data-urlencode "creation_id=$cid" --data-urlencode "access_token=$TOKEN" | jq -r '.id // empty')
+          test -n "$mid" || { echo "IG 發布失敗"; exit 1; }
+          link=$(curl -sS -G "$G/$mid" --data-urlencode "fields=permalink" --data-urlencode "access_token=$TOKEN" | jq -r .permalink)
+          echo "✅ IG：$link" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Facebook 粉絲專頁
+        if: contains(inputs.platforms, 'facebook')
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PAGE_ID: ${{ vars.FB_PAGE_ID }}
+        run: |
+          set -e
+          IMG=$(jq -r .image "$POST_FILE"); MSG=$(jq -r .facebook "$POST_FILE")
+          PT=$(curl -sS -G "$G/$PAGE_ID" --data-urlencode "fields=access_token" --data-urlencode "access_token=$TOKEN" | jq -r '.access_token // empty')
+          test -n "$PT" || { echo "取得專頁權杖失敗"; exit 1; }
+          res=$(curl -sS -X POST "$G/$PAGE_ID/photos" --data-urlencode "url=$IMG" --data-urlencode "message=$MSG" --data-urlencode "access_token=$PT")
+          pid=$(echo "$res" | jq -r '.post_id // empty')
+          test -n "$pid" || { echo "FB 發布失敗：$(echo "$res" | jq -c '.error | {message,code}')"; exit 1; }
+          echo "✅ FB：https://www.facebook.com/$pid" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Threads
+        if: contains(inputs.platforms, 'threads')
+        env:
+          TH: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          TH_USER: ${{ vars.THREADS_USER_ID }}
+        run: |
+          set -e
+          TH=$(printf %s "$TH" | tr -d '[:space:]')
+          IMG=$(jq -r .image "$POST_FILE"); TXT=$(jq -r .threads "$POST_FILE")
+          cid=$(curl -sS -X POST "$T/$TH_USER/threads" --data-urlencode "media_type=IMAGE" --data-urlencode "image_url=$IMG" --data-urlencode "text=$TXT" --data-urlencode "access_token=$TH" | jq -r '.id // empty')
+          test -n "$cid" || { echo "建立 Threads 容器失敗"; exit 1; }
+          sleep 30
+          tid=$(curl -sS -X POST "$T/$TH_USER/threads_publish" --data-urlencode "creation_id=$cid" --data-urlencode "access_token=$TH" | jq -r '.id // empty')
+          test -n "$tid" || { echo "Threads 發布失敗"; exit 1; }
+          link=$(curl -sS -G "$T/$tid" --data-urlencode "fields=permalink" --data-urlencode "access_token=$TH" | jq -r .permalink)
+          echo "✅ Threads：$link" | tee -a "$GITHUB_STEP_SUMMARY"
