@@ -229,3 +229,44 @@ a { color: inherit; }
 
 /* ---------- 白底版：卡片加細框 ---------- */
 .card, .plan { border: 1px solid #ececec; }
+
+/* ---------- 免費資源頁 ---------- */
+.page-head { text-align: center; padding-bottom: 24px; }
+.page-head h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 8px; }
+.nav nav a[aria-current="page"] { color: var(--accent-dark); }
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.res-card {
+  background: var(--card);
+  border: 1px solid #ececec;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.res-thumb { display: block; background: #fff; padding: 20px 20px 0; }
+.res-thumb img { display: block; width: 100%; height: auto; border: 1px solid #eeeeee; border-radius: 8px; }
+.res-body { padding: 20px 24px 26px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.res-body h3 { margin: 0; font-size: 1.25rem; }
+.res-body p { margin: 0; color: var(--muted); }
+.res-meta { font-size: 0.9rem; }
+.res-body .btn { margin-top: 12px; align-self: flex-start; }
+.res-tips {
+  max-width: 920px;
+  margin: 32px auto 0;
+  padding: 20px 28px;
+  background: var(--card);
+  border: 1px solid #ececec;
+  border-radius: var(--radius);
+}
+.res-tips h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.res-tips ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
+@media (max-width: 700px) {
+  .res-grid { grid-template-columns: 1fr; }
+}
