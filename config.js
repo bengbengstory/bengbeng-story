@@ -13,8 +13,9 @@ window.SITE_CONFIG = {
 
   // 收聽平台
   spotify: "https://open.spotify.com/show/4suPO1zJinu50XdU740kb0",
-  apple: "",
-  kkbox: "",
+  apple: "https://podcasts.apple.com/tw/podcast/id6843921118",
+  kkbox: "https://podcast.kkbox.com/tw/channel/1a2ihtYj9ncJ6PbTrN",
+  pocketcasts: "https://pocketcasts.com/podcast/%E8%B9%A6%E8%B9%A6%E6%85%A2%E6%85%A2%E6%95%85%E4%BA%8B%E5%B1%8B/5f8f6f20-d43e-013f-8429-0afff6cc8737",
   youtube: "https://www.youtube.com/@bengbengstory",
 
   // 社群
