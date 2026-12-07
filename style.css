@@ -292,3 +292,111 @@ a.card.entry { text-decoration: none; display: flex; flex-direction: column; gap
 a.card.entry:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
 a.card.entry h3 { margin: 0; }
 .entry-go { margin-top: auto; padding-top: 10px; color: var(--accent-dark); font-weight: 700; }
+
+/* =========================================================
+   首頁：故事屋場景（v8）
+   ========================================================= */
+.scene {
+  --cream: #F9EED9;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 62% 70% at 50% 38%, #ffffff 0 58%, transparent 58.4%),
+    var(--cream);
+  padding: 48px 6vw 0;
+  text-align: center;
+}
+.scene-inner { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; }
+.scene-chip {
+  display: inline-block; margin: 0 0 14px; padding: 4px 16px;
+  border-radius: 10px; background: var(--green); color: #fff;
+  font-weight: 700; font-size: 0.95rem; letter-spacing: 0.05em;
+}
+.scene-hello { margin: 0; font-size: clamp(1.2rem, 2.6vw, 1.6rem); font-weight: 800; color: var(--accent-dark); letter-spacing: 0.1em; }
+.scene-title { margin: 6px auto 12px; max-width: 460px; }
+.scene-title img { display: block; width: 100%; height: auto; }
+.scene-lead { font-size: 1.08rem; color: #555; max-width: 31em; margin: 0 auto; }
+.scene .actions { justify-content: center; }
+.scene .btn { border-radius: 14px; box-shadow: 0 4px 0 rgba(0,0,0,0.12); }
+.scene .btn.primary { box-shadow: 0 4px 0 var(--accent-dark); }
+.scene .btn.primary:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--accent-dark); }
+.scene .btn.ghost { background: #fff; }
+
+.sc-star { position: absolute; z-index: 1; width: 52px; height: auto; }
+.sc-star.s1 { top: 14%; left: 9%; transform: rotate(-12deg); }
+.sc-star.s2 { top: 40%; left: 15%; width: 30px; }
+.sc-star.s3 { top: 12%; right: 11%; width: 38px; transform: rotate(14deg); }
+.sc-star.s4 { top: 46%; right: 8%; width: 56px; }
+
+.hill {
+  position: relative; z-index: 1;
+  height: 190px; margin: 24px -6vw 0;
+  background: url("assets/parts/ground.png") center bottom / 100% 100% no-repeat;
+}
+.hill-car, .hill-tractor { position: absolute; height: auto; }
+.hill-car { width: 150px; left: 22%; bottom: 62px; animation: bob 1.6s ease-in-out infinite; }
+.hill-tractor { width: 118px; right: 20%; bottom: 66px; animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .hill-car, .hill-tractor { animation: none; } }
+
+/* 草地上的小房子 */
+.meadow { background: #6BB38A; padding: 20px 6vw 72px; text-align: center; color: #fff; }
+.meadow h2 { margin: 0 0 6px; font-size: clamp(1.5rem, 3.5vw, 2.1rem); }
+.meadow-lead { margin: 0 auto 40px; opacity: 0.92; }
+.houses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1000px; margin: 0 auto; }
+.house { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); transition: transform 0.15s; }
+.house:hover { transform: translateY(-4px); }
+.roof {
+  display: block; height: 64px; margin: 0 -10px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--accent);
+}
+.house.r2 .roof { background: #F6C445; }
+.house.r3 .roof { background: #5B9BD5; }
+.house-body {
+  flex: 1; display: flex; flex-direction: column; gap: 6px;
+  background: #fff; border-radius: 0 0 18px 18px; padding: 22px 24px 24px; text-align: left;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+}
+.house-body h3 { margin: 0; font-size: 1.25rem; }
+.house-body p { margin: 0; color: var(--muted); }
+
+/* 馬路與路牌 */
+.roadside { background: var(--cream, #F9EED9); padding: 64px 6vw 0; text-align: center; }
+.roadside h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin: 0 0 8px; }
+.signs { position: relative; z-index: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 18px; max-width: 900px; margin: 0 auto; }
+.sign {
+  position: relative; display: inline-block; margin-bottom: 34px;
+  padding: 10px 22px; border-radius: 10px;
+  background: #F6C445; color: #3a3220; border: 3px solid #fff;
+  box-shadow: 0 0 0 2px #E0A82E;
+  font-weight: 800; text-decoration: none; transition: transform 0.15s;
+}
+.sign::before {
+  content: ""; position: absolute; left: 50%; top: 100%;
+  width: 8px; height: 34px; margin-left: -4px; background: #9b8b74; z-index: -1;
+}
+.sign:hover { transform: rotate(-3deg); }
+.sign.soon::after { content: "即將上線"; font-size: 0.7rem; margin-left: 6px; }
+.road {
+  height: 56px; margin: 0 -6vw;
+  background:
+    linear-gradient(90deg, #fff 0 40px, transparent 40px 80px) 0 50% / 80px 5px repeat-x,
+    #4a4a4a;
+}
+.home .footer { background: #F9EED9; }
+
+@media (max-width: 820px) {
+  .scene { background: radial-gradient(ellipse 95% 55% at 50% 34%, #fff 0 60%, transparent 60.5%), #F9EED9; padding-top: 32px; }
+  .scene-title { max-width: 320px; }
+  .sc-star.s2, .sc-star.s4 { display: none; }
+  .hill { height: 130px; }
+  .hill-car { width: 104px; left: 10%; bottom: 44px; }
+  .hill-tractor { width: 84px; right: 10%; bottom: 46px; }
+  .houses { grid-template-columns: 1fr; max-width: 420px; }
+}
+@media (max-width: 560px) {
+  .signs { gap: 6px 10px; }
+  .sign { padding: 8px 14px; font-size: 0.92rem; margin-bottom: 22px; }
+  .sign::before { height: 22px; }
+}

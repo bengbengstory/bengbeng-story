@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>蹦蹦慢慢故事屋｜睡前說故事 Podcast</title>
-  <meta name="description" content="蹦蹦慢慢故事屋：給 2～6 歲孩子的說故事 Podcast。每集一個溫暖的新故事，車車、動物、生活小事都有，由故事屋的小幫手蹦蹦和慢慢陪你開門、說晚安。">
+  <meta name="description" content="蹦蹦慢慢故事屋：給 2～6 歲孩子的說故事 Podcast。每集由說故事的家長親口說一個溫暖的小故事，車車、動物、生活小事都有，蹦蹦和慢慢兩兄弟也常在故事裡登場。">
   <meta property="og:title" content="蹦蹦慢慢故事屋｜睡前說故事 Podcast">
   <meta property="og:description" content="給 2～6 歲孩子的說故事 Podcast，每集一個溫暖的新故事。">
   <meta property="og:type" content="website">
@@ -13,9 +13,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
-<body>
+<body class="home">
 
   <header class="nav">
     <a class="brand" href="./"><img src="assets/favicon.png" alt="" width="32" height="32"> 蹦蹦慢慢故事屋</a>
@@ -29,56 +29,73 @@
 
   <main id="top">
 
-    <!-- 首頁主視覺 -->
-    <section class="hero">
-      <div class="hero-text">
-        <p class="eyebrow">給 2～6 歲孩子的說故事 Podcast</p>
-        <h1>叭叭！歡迎來到<br>蹦蹦慢慢故事屋</h1>
-        <p class="lead">每集一個溫暖的小故事，車車、動物、生活裡的小事都有。由故事屋的小幫手蹦蹦和慢慢開門迎接，陪孩子在車上、在睡前、在每個想聽故事的時刻。</p>
+    <!-- 首頁主視覺：故事屋場景 -->
+    <section class="scene">
+      <img class="sc-star s1" src="assets/parts/star.png" alt="">
+      <img class="sc-star s2" src="assets/parts/star.png" alt="">
+      <img class="sc-star s3" src="assets/parts/star.png" alt="">
+      <img class="sc-star s4" src="assets/parts/star.png" alt="">
+      <div class="scene-inner">
+        <p class="scene-chip">給 2～6 歲孩子的說故事 Podcast</p>
+        <p class="scene-hello">叭叭！歡迎來到</p>
+        <h1 class="scene-title"><img src="assets/title-lettering.png" alt="蹦蹦慢慢故事屋" width="1000" height="680"></h1>
+        <p class="scene-lead">每集一個溫暖的小故事，由說故事的家長親口說給孩子聽。車車、動物、生活裡的小事都有，蹦蹦和慢慢兩兄弟也常常跑進故事裡。陪孩子在車上、在睡前、在每個想聽故事的時刻。</p>
         <div class="actions">
           <a class="btn primary" data-link="firstory" href="#">▶ 開始收聽</a>
           <a class="btn ghost" href="treasure/">打開百寶箱</a>
         </div>
       </div>
-      <div class="hero-art">
-        <img src="assets/cover-official.png" alt="蹦蹦慢慢故事屋節目封面：紅色小跑車蹦蹦和黃色拖拉機慢慢" width="3000" height="3000">
+      <div class="hill" aria-hidden="true">
+        <img class="hill-car" src="assets/parts/car-bengbeng.png" alt="">
+        <img class="hill-tractor" src="assets/parts/tractor-manman.png" alt="">
       </div>
     </section>
 
-    <!-- 三個入口 -->
-    <section class="section tinted">
+    <!-- 三個入口：草地上的小房子 -->
+    <section class="meadow">
       <h2>在故事屋裡逛逛</h2>
-      <p class="section-lead">聽完故事，還有更多可以和孩子一起玩的東西。</p>
-      <div class="cards three">
-        <a class="card entry" href="treasure/">
-          <h3>百寶箱 <span class="nav-badge">免費</span></h3>
-          <p>注音海報等學習素材，免費下載，在家就能印。</p>
-          <span class="entry-go">打開百寶箱 →</span>
+      <p class="meadow-lead">聽完故事，還有更多可以和孩子一起玩的東西。</p>
+      <div class="houses">
+        <a class="house r1" href="treasure/">
+          <span class="roof"></span>
+          <span class="house-body">
+            <h3>百寶箱 <span class="nav-badge">免費</span></h3>
+            <p>注音海報等學習素材，免費下載，在家就能印。</p>
+            <span class="entry-go">打開百寶箱 →</span>
+          </span>
         </a>
-        <a class="card entry" href="about/">
-          <h3>認識我們</h3>
-          <p>說故事的家長，和故事屋的小幫手蹦蹦、慢慢。</p>
-          <span class="entry-go">看看故事屋裡有誰 →</span>
+        <a class="house r2" href="about/">
+          <span class="roof"></span>
+          <span class="house-body">
+            <h3>認識我們</h3>
+            <p>說故事的家長，和故事裡的車車兄弟蹦蹦、慢慢。</p>
+            <span class="entry-go">看看故事屋裡有誰 →</span>
+          </span>
         </a>
-        <a class="card entry" href="support/">
-          <h3>加油站</h3>
-          <p>免費追蹤新故事，或請蹦蹦和慢慢加一次油。</p>
-          <span class="entry-go">幫故事屋加油 →</span>
+        <a class="house r3" href="support/">
+          <span class="roof"></span>
+          <span class="house-body">
+            <h3>加油站</h3>
+            <p>免費追蹤新故事，或請蹦蹦和慢慢加一次油。</p>
+            <span class="entry-go">幫故事屋加油 →</span>
+          </span>
         </a>
       </div>
     </section>
 
-    <section class="section">
+    <!-- 在哪裡收聽：馬路上的路牌 -->
+    <section class="roadside">
       <h2>在哪裡收聽</h2>
       <p class="section-lead">在你習慣的平台都能找到我們。</p>
-      <div class="platforms">
-        <a class="platform" data-link="firstory" href="#">Firstory</a>
-        <a class="platform" data-link="spotify" href="#">Spotify</a>
-        <a class="platform" data-link="apple" href="#">Apple Podcasts</a>
-        <a class="platform" data-link="kkbox" href="#">KKBOX</a>
-        <a class="platform" data-link="pocketcasts" href="#">Pocket Casts</a>
-        <a class="platform" data-link="youtube" href="#">YouTube</a>
+      <div class="signs">
+        <a class="sign" data-link="firstory" href="#">Firstory</a>
+        <a class="sign" data-link="spotify" href="#">Spotify</a>
+        <a class="sign" data-link="apple" href="#">Apple Podcasts</a>
+        <a class="sign" data-link="kkbox" href="#">KKBOX</a>
+        <a class="sign" data-link="pocketcasts" href="#">Pocket Casts</a>
+        <a class="sign" data-link="youtube" href="#">YouTube</a>
       </div>
+      <div class="road" aria-hidden="true"></div>
     </section>
 
   </main>
