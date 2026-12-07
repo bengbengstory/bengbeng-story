@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   spotify: "",
   apple: "",
   kkbox: "",
-  youtube: "",
+  youtube: "https://www.youtube.com/@bengbengstory",
 
   // 社群
   instagram: "https://www.instagram.com/bengbeng.story/",
