@@ -1,0 +1,21 @@
+name: 檢查 Meta 權杖
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 查詢 IG 帳號與粉絲專頁
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: |
+          set -e
+          G=https://graph.facebook.com/v21.0
+          echo "== IG 帳號 =="
+          curl -s "$G/$IG_USER_ID?fields=username,name,media_count,followers_count&access_token=$TOKEN" | jq 'del(.access_token)'
+          echo "== 權杖權限 =="
+          curl -s "$G/me/permissions?access_token=$TOKEN" | jq -c '[.data[]? | select(.status=="granted") | .permission]'
+          echo "== 可管理的粉絲專頁 =="
+          curl -s "$G/me/accounts?fields=id,name,instagram_business_account&access_token=$TOKEN" | jq '[.data[]? | {id,name,ig:.instagram_business_account.id}]'
+          echo "== IG 發文額度 =="
+          curl -s "$G/$IG_USER_ID/content_publishing_limit?fields=quota_usage,config&access_token=$TOKEN" | jq -c .
