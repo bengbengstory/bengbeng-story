@@ -19,3 +19,12 @@ jobs:
           curl -s "$G/me/accounts?fields=id,name,instagram_business_account&access_token=$TOKEN" | jq '[.data[]? | {id,name,ig:.instagram_business_account.id}]'
           echo "== IG 發文額度 =="
           curl -s "$G/$IG_USER_ID/content_publishing_limit?fields=quota_usage,config&access_token=$TOKEN" | jq -c .
+      - name: 查詢 Threads 帳號
+        env:
+          TH: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: |
+          T=https://graph.threads.net/v1.0
+          echo "== Threads 帳號 =="
+          curl -s "$T/me?fields=id,username,name&access_token=$TH" | jq .
+          echo "== Threads 發文額度 =="
+          curl -s "$T/me/threads_publishing_limit?fields=quota_usage,config&access_token=$TH" | jq -c .
