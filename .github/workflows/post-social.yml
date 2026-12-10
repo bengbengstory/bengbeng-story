@@ -2,8 +2,9 @@ name: 發社群貼文
 # 手動執行：讀 social/<post>.json，發到選定的平台。
 # JSON 欄位：instagram / facebook / threads（文字），
 #   image（單張圖網址）或 images（多張圖網址陣列，2～10 張 → 輪播），
+#   或 video（影片網址 → IG Reels、FB Reels、Threads 影片）＋ cover（選填，IG Reels 封面圖網址），
 #   threads_reply（選填：Threads 發文後自動留的第一則留言，例如收聽連結）。
-# platforms 填 none 只會檢查圖片，不會發文。
+# platforms 填 none 只會檢查圖片／影片，不會發文。
 on:
   workflow_dispatch:
     inputs:
@@ -26,9 +27,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 確認圖片可公開讀取
+      - name: 確認圖片／影片可公開讀取
         run: |
           set -e
+          VIDEO=$(jq -r '.video // empty' "$POST_FILE")
+          if [ -n "$VIDEO" ]; then
+            echo "$VIDEO" > /tmp/video.txt
+            for U in "$VIDEO" $(jq -r '.cover // empty' "$POST_FILE"); do
+              code=$(curl -s -o /dev/null -w "%{http_code}" "$U")
+              echo "$U → $code"; test "$code" = 200
+            done
+            : > /tmp/imgs.txt; exit 0
+          fi
           jq -r '(.images // [.image])[]' "$POST_FILE" > /tmp/imgs.txt
           n=$(wc -l < /tmp/imgs.txt); echo "共 $n 張圖"
           test "$n" -ge 1 && test "$n" -le 10 || { echo "圖片要 1～10 張"; exit 1; }
@@ -46,13 +56,16 @@ jobs:
           set -e
           CAP=$(jq -r .instagram "$POST_FILE")
           wait_ready() {
-            for i in $(seq 1 30); do
+            for i in $(seq 1 60); do
               st=$(curl -sS -G "$G/$1" --data-urlencode "fields=status_code" --data-urlencode "access_token=$TOKEN" | jq -r .status_code)
               echo "IG 容器 $1 狀態：$st"; [ "$st" = FINISHED ] && return 0; [ "$st" = ERROR ] && return 1; sleep 5
             done; return 1
           }
           mapfile -t IMGS < /tmp/imgs.txt
-          if [ "${#IMGS[@]}" -eq 1 ]; then
+          if [ -f /tmp/video.txt ]; then
+            COVER=$(jq -r '.cover // empty' "$POST_FILE")
+            cid=$(curl -sS -X POST "$G/$IG_USER_ID/media" --data-urlencode "media_type=REELS" --data-urlencode "video_url=$(cat /tmp/video.txt)" ${COVER:+--data-urlencode "cover_url=$COVER"} --data-urlencode "share_to_feed=true" --data-urlencode "caption=$CAP" --data-urlencode "access_token=$TOKEN" | jq -r '.id // empty')
+          elif [ "${#IMGS[@]}" -eq 1 ]; then
             cid=$(curl -sS -X POST "$G/$IG_USER_ID/media" --data-urlencode "image_url=${IMGS[0]}" --data-urlencode "caption=$CAP" --data-urlencode "access_token=$TOKEN" | jq -r '.id // empty')
           else
             kids=()
@@ -81,7 +94,21 @@ jobs:
           PT=$(curl -sS -G "$G/$PAGE_ID" --data-urlencode "fields=access_token" --data-urlencode "access_token=$TOKEN" | jq -r '.access_token // empty')
           test -n "$PT" || { echo "取得專頁權杖失敗"; exit 1; }
           mapfile -t IMGS < /tmp/imgs.txt
-          if [ "${#IMGS[@]}" -eq 1 ]; then
+          if [ -f /tmp/video.txt ]; then
+            st=$(curl -sS -X POST "$G/$PAGE_ID/video_reels" --data-urlencode "upload_phase=start" --data-urlencode "access_token=$PT")
+            vid=$(echo "$st" | jq -r '.video_id // empty')
+            test -n "$vid" || { echo "FB Reels 建立失敗：$(echo "$st" | jq -c '.error | {message,code}')"; exit 1; }
+            up=$(curl -sS -X POST "https://rupload.facebook.com/video-upload/v21.0/$vid" -H "Authorization: OAuth $PT" -H "file_url: $(cat /tmp/video.txt)")
+            echo "$up" | jq -e '.success == true' >/dev/null || { echo "FB Reels 上傳失敗：$(echo "$up" | jq -c '.debug_info // .error // .')"; exit 1; }
+            fin=$(curl -sS -X POST "$G/$PAGE_ID/video_reels" --data-urlencode "upload_phase=finish" --data-urlencode "video_id=$vid" --data-urlencode "video_state=PUBLISHED" --data-urlencode "description=$MSG" --data-urlencode "access_token=$PT")
+            echo "$fin" | jq -e '.success == true' >/dev/null || { echo "FB Reels 發布失敗：$(echo "$fin" | jq -c '.error | {message,code}')"; exit 1; }
+            for i in $(seq 1 40); do
+              vs=$(curl -sS -G "$G/$vid" --data-urlencode "fields=status" --data-urlencode "access_token=$PT" | jq -c '.status')
+              echo "FB Reels 狀態：$vs"; echo "$vs" | jq -e '.video_status == "ready"' >/dev/null && break
+              echo "$vs" | jq -e '.video_status == "error"' >/dev/null && { echo "FB Reels 處理失敗"; exit 1; }; sleep 10
+            done
+            pid="reel/$vid"
+          elif [ "${#IMGS[@]}" -eq 1 ]; then
             res=$(curl -sS -X POST "$G/$PAGE_ID/photos" --data-urlencode "url=${IMGS[0]}" --data-urlencode "message=$MSG" --data-urlencode "access_token=$PT")
             pid=$(echo "$res" | jq -r '.post_id // empty')
           else
@@ -108,7 +135,15 @@ jobs:
           TH=$(printf %s "$TH" | tr -d '[:space:]')
           TXT=$(jq -r .threads "$POST_FILE"); REPLY=$(jq -r '.threads_reply // empty' "$POST_FILE")
           mapfile -t IMGS < /tmp/imgs.txt
-          if [ "${#IMGS[@]}" -eq 1 ]; then
+          if [ -f /tmp/video.txt ]; then
+            cid=$(curl -sS -X POST "$T/$TH_USER/threads" --data-urlencode "media_type=VIDEO" --data-urlencode "video_url=$(cat /tmp/video.txt)" --data-urlencode "text=$TXT" --data-urlencode "access_token=$TH" | jq -r '.id // empty')
+            test -n "$cid" || { echo "建立 Threads 影片容器失敗"; exit 1; }
+            for i in $(seq 1 60); do
+              st=$(curl -sS -G "$T/$cid" --data-urlencode "fields=status,error_message" --data-urlencode "access_token=$TH")
+              echo "Threads 影片狀態：$(echo "$st" | jq -c .)"; [ "$(echo "$st" | jq -r .status)" = FINISHED ] && break
+              [ "$(echo "$st" | jq -r .status)" = ERROR ] && exit 1; sleep 5
+            done
+          elif [ "${#IMGS[@]}" -eq 1 ]; then
             cid=$(curl -sS -X POST "$T/$TH_USER/threads" --data-urlencode "media_type=IMAGE" --data-urlencode "image_url=${IMGS[0]}" --data-urlencode "text=$TXT" --data-urlencode "access_token=$TH" | jq -r '.id // empty')
           else
             kids=()
