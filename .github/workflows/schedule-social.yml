@@ -1,0 +1,33 @@
+name: 排程發文
+# 每 15 分鐘看一次 social/schedule.json，時間到了就觸發「發社群貼文」，並把那一筆標成已發。
+# GitHub 的排程可能晚 5～30 分鐘才跑。
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: schedule-social
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 發出時間到的貼文
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          git config user.name "蹦蹦慢慢故事屋"
+          git config user.email "hello@bengbengstory.com"
+          python3 scripts/due_posts.py > /tmp/due.txt
+          if [ ! -s /tmp/due.txt ]; then echo "目前沒有到時間的貼文"; exit 0; fi
+          while read -r post platforms; do
+            echo "▶ 發 $post → $platforms"
+            gh workflow run post-social.yml -f post="$post" -f platforms="$platforms"
+            python3 scripts/due_posts.py --mark "$post"
+            echo "✅ 已排出：$post（$platforms）" >> "$GITHUB_STEP_SUMMARY"
+          done < /tmp/due.txt
+          git add social/schedule.json
+          git commit -m "排程發文：$(cut -d' ' -f1 /tmp/due.txt | tr '\n' ' ')" && git push
