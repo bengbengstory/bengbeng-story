@@ -1,0 +1,20 @@
+name: 更新官網故事列表
+# 每 3 小時讀 Firstory RSS ＋ YouTube 頻道，有新集數就更新 episodes.json。也可手動執行。
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_episodes.py
+      - name: 有變動就提交
+        run: |
+          git config user.name "蹦蹦慢慢故事屋"
+          git config user.email "hello@bengbengstory.com"
+          git add episodes.json
+          git diff --cached --quiet || { git commit -m "自動更新故事列表"; git push; }

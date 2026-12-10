@@ -463,3 +463,33 @@ a.card.entry h3 { margin: 0; }
 .meadow-note a { color: #fff; }
 .road-end { margin: 48px -6vw 0; }
 .cream-sec.road-only { padding: 0; }
+
+/* ---------- 故事列表 ---------- */
+.episodes { background: #F9EED9; padding: 64px 6vw 24px; text-align: center; }
+.episodes h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin: 0 0 8px; }
+.ep-list { max-width: 1000px; margin: 0 auto; display: grid; gap: 22px; text-align: left; }
+.ep-loading { text-align: center; color: var(--muted); }
+.ep-card { display: grid; grid-template-columns: 260px 1fr; gap: 24px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; align-items: start; }
+.ep-card[hidden] { display: none; }
+.ep-media { border-radius: 16px; overflow: hidden; background: #F9EED9; aspect-ratio: 4 / 5; }
+.ep-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ep-card.playing-video { grid-template-columns: 1fr; }
+.ep-card.playing-video .ep-media { aspect-ratio: 16 / 9; }
+.ep-media iframe { width: 100%; height: 100%; border: 0; display: block; }
+.ep-meta { margin: 4px 0 6px; color: var(--muted); font-size: 0.92rem; display: flex; align-items: center; gap: 10px; }
+.ep-no { background: var(--accent); color: #fff; font-weight: 800; border-radius: 999px; padding: 2px 12px; font-size: 0.85rem; }
+.ep-body h3 { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.35; }
+.ep-body h3 small { display: block; font-size: 1.02rem; color: var(--green); font-weight: 700; margin-top: 2px; }
+.ep-sum { margin: 0 0 14px; color: var(--muted); }
+.ep-body audio { width: 100%; margin-bottom: 12px; }
+.ep-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ep-btn { font: inherit; font-weight: 700; font-size: 0.95rem; border: 2px solid var(--accent); color: var(--accent-dark); background: #fff; border-radius: 999px; padding: 6px 18px; cursor: pointer; text-decoration: none; transition: background 0.15s, color 0.15s; }
+.ep-btn:hover { background: var(--accent); color: #fff; }
+.ep-btn.yt { background: var(--accent); color: #fff; }
+.ep-btn.yt:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.ep-more { margin: 28px 0 0; }
+@media (max-width: 700px) {
+  .ep-card { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
+  .ep-media { aspect-ratio: 1 / 1; }
+  .ep-media img { object-position: top; }
+}
