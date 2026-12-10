@@ -158,18 +158,10 @@
             '<p class="ep-sum">' + esc(e.summary) + '</p>' +
             (e.audio ? '<audio controls preload="none" src="' + esc(e.audio) + '"></audio>' : '') +
             '<div class="ep-actions">' +
-              (e.youtube ? '<button type="button" class="ep-btn yt">▶ 在 YouTube 聽</button>' : '') +
+              (e.youtube ? '<a class="ep-btn yt" href="https://www.youtube.com/watch?v=' + encodeURIComponent(e.youtube) + '" target="_blank" rel="noopener">▶ 在 YouTube 聽</a>' : '') +
               (e.firstory ? '<a class="ep-btn" href="' + esc(e.firstory) + '" target="_blank" rel="noopener">在 Firstory 聽</a>' : '') +
             '</div>' +
           '</div>';
-        var yt = el.querySelector('.yt');
-        if (yt) yt.addEventListener('click', function () {
-          stopAll();
-          el.querySelector('.ep-media').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(e.youtube) +
-            '?autoplay=1&rel=0" title="' + esc(num + ' ' + e.title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-          el.classList.add('playing-video');
-          yt.remove();
-        });
         return el;
       }
       function stopAll(except) {
