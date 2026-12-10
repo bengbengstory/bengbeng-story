@@ -8,12 +8,20 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8770
 TW = datetime.timezone(datetime.timedelta(hours=8))
-SKIP = {'schedule', 'posted'}
+SKIP = {'schedule', 'posted', 'stats'}
 PLATFORMS = {'instagram', 'facebook', 'threads'}
 
 
+LOCK = threading.Lock()
+
+
 def git(*a):
-    return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True)
+    return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, timeout=60)
+
+
+def pull():
+    with LOCK:
+        return git('pull', '--rebase', '--autostash', '-q', 'origin', 'main')
 
 
 def load(name, default):
@@ -57,7 +65,7 @@ def save(entries):
         if at < now + datetime.timedelta(minutes=10):
             return False, f"{e['post']}：時間要在現在的 10 分鐘以後"
         clean.append({'post': e['post'], 'platforms': ','.join(plats), 'at': at.isoformat(timespec='minutes')})
-    r = git('pull', '--rebase', '--autostash', '-q')
+    r = pull()
     if r.returncode:
         return False, '從 GitHub 更新失敗：' + r.stderr.strip()[-200:]
     done = [e for e in load('schedule', []) if e.get('done')]
@@ -93,7 +101,7 @@ class H(SimpleHTTPRequestHandler):
         if self.path in ('/', '/index.html'):
             self.send_response(302); self.send_header('Location', '/scripts/planner.html'); self.end_headers(); return
         if self.path == '/api/state':
-            git('pull', '--rebase', '--autostash', '-q')
+            pull()
             return self.send_json(state())
         return super().do_GET()
 

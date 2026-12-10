@@ -69,7 +69,7 @@ function atDate(at){return at.slice(0,10)}function atTime(at){return at.slice(11
 function mk(date,time){return `${date}T${time}:00+08:00`}
 function setMsg(t,cls=''){$('msg').textContent=t;$('msg').className=cls}
 function markDirty(){dirty=true;$('save').disabled=false;setMsg('有還沒儲存的變更')}
-async function load(){S=await (await fetch('/api/state')).json();sched=S.schedule.filter(e=>!e.done).map(e=>({...e}));dirty=false;$('save').disabled=true;draw()}
+async function load(){setMsg('讀取中…');try{S=await (await fetch('/api/state')).json()}catch(e){setMsg('讀不到資料，3 秒後重試','err');return setTimeout(load,3000)}setMsg('');sched=S.schedule.filter(e=>!e.done).map(e=>({...e}));dirty=false;$('save').disabled=true;draw()}
 function status(id){if(sched.some(e=>e.post===id))return'sched';if(S.posted.some(e=>e.post===id)||S.schedule.some(e=>e.post===id&&e.done))return'done';return'ready'}
 function card(p,clickable){const d=document.createElement('div');d.className='pc'+(sel===p.id?' sel':'');d.draggable=clickable;
  d.innerHTML=`<img src="${p.thumb}" alt=""><div><div class="t"></div><div class="m"><span class="tag" style="background:${col(p.category)}">${CAT[p.category]||'其他'}</span>${KIND[p.kind]}${p.images.length>1?' '+p.images.length+' 張':''}</div></div>`;
