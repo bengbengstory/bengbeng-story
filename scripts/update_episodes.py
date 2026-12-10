@@ -62,6 +62,11 @@ for it in ET.fromstring(get(RSS)).iter("item"):
         "youtube": videos.get(n, ""),
         "image": img if os.path.exists(os.path.join(ROOT, img)) else "assets/cover-official.png",
     })
+# 手動補充（例如「親子即興演出」標籤）：assets/episodes/extra.json，鍵是集數
+xp = os.path.join(ROOT, "assets/episodes/extra.json")
+extra = json.load(open(xp)) if os.path.exists(xp) else {}
+for e in eps:
+    e.update(extra.get(str(e["ep"]), {}))
 eps.sort(key=lambda e: -e["ep"])
 path = os.path.join(ROOT, "episodes.json")
 new = json.dumps(eps, ensure_ascii=False, indent=1) + "\n"
