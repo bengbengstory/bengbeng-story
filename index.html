@@ -87,7 +87,7 @@
     <!-- 故事列表：在官網直接聽、直接看（episodes.json 由 GitHub Actions 依 RSS 自動更新） -->
     <section class="episodes" id="episodes">
       <h2>故事列表</h2>
-      <p class="section-lead">按下播放就能聽，也可以看 YouTube 影片版。</p>
+      <p class="section-lead">按下播放就能聽，也可以在 YouTube 聽。</p>
       <div class="ep-list" id="ep-list"><p class="ep-loading">故事載入中…</p></div>
       <p class="ep-more" id="ep-more" hidden><button type="button" class="btn ghost" id="ep-more-btn">看更早的故事</button></p>
     </section>
@@ -158,7 +158,7 @@
             '<p class="ep-sum">' + esc(e.summary) + '</p>' +
             (e.audio ? '<audio controls preload="none" src="' + esc(e.audio) + '"></audio>' : '') +
             '<div class="ep-actions">' +
-              (e.youtube ? '<button type="button" class="ep-btn yt">▶ 看影片</button>' : '') +
+              (e.youtube ? '<button type="button" class="ep-btn yt">▶ 在 YouTube 聽</button>' : '') +
               (e.firstory ? '<a class="ep-btn" href="' + esc(e.firstory) + '" target="_blank" rel="noopener">在 Firstory 聽</a>' : '') +
             '</div>' +
           '</div>';
