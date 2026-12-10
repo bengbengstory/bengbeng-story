@@ -35,8 +35,10 @@ ns = {"itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd",
 videos = {}
 try:
     for e in ET.fromstring(get(YT)).findall("atom:entry", ns):
-        n = ep_no(e.findtext("atom:title", "", ns))
-        if n: videos[n] = e.findtext("yt:videoId", "", ns)
+        t = e.findtext("atom:title", "", ns)
+        n = ep_no(t)
+        if n and "#shorts" not in t.lower() and n not in videos:  # 只配對完整單集，不配 Shorts
+            videos[n] = e.findtext("yt:videoId", "", ns)
 except Exception as ex:
     print("YouTube feed 讀取失敗，略過：", ex)
 
