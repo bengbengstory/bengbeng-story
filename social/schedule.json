@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "post": "ep03",
+  "platforms": "instagram,facebook,threads",
+  "at": "2026-12-11T20:30+08:00",
+  "auto": true
+ },
+ {
+  "post": "ep02-reels",
+  "platforms": "instagram,facebook,threads",
+  "at": "2026-12-12T20:30+08:00",
+  "auto": true
+ },
+ {
+  "post": "list01",
+  "platforms": "instagram,facebook,threads",
+  "at": "2026-12-16T20:30+08:00",
+  "auto": true
+ },
+ {
+  "post": "list02",
+  "platforms": "instagram,facebook,threads",
+  "at": "2026-12-23T20:30+08:00",
+  "auto": true
+ }
+]

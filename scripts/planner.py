@@ -8,7 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8770
 TW = datetime.timezone(datetime.timedelta(hours=8))
-SKIP = {'schedule', 'posted', 'stats'}
+SKIP = {'schedule', 'posted', 'stats', 'hold'}
 PLATFORMS = {'instagram', 'facebook', 'threads'}
 
 
@@ -47,11 +47,13 @@ def state():
         posts.append({'id': pid, 'title': c.get('title', pid), 'category': c.get('category', 'other'), 'kind': kind,
                       'thumb': local(c.get('cover') or (imgs[0] if imgs else '')), 'images': [local(u) for u in imgs],
                       'video': local(c.get('video', '')), 'captions': {k: c.get(k, '') for k in ('instagram', 'facebook', 'threads')}})
-    return {'posts': posts, 'schedule': load('schedule', []), 'posted': load('posted', []), 'stats': load('stats', []),
+    return {'posts': posts, 'schedule': load('schedule', []), 'posted': load('posted', []), 'stats': load('stats', []), 'hold': load('hold', []),
             'now': datetime.datetime.now(TW).isoformat(timespec='minutes')}
 
 
-def save(entries):
+def save(body):
+    entries = body.get('schedule', []) if isinstance(body, dict) else body
+    hold = body.get('hold', []) if isinstance(body, dict) else load('hold', [])
     ids = {p['id'] for p in state()['posts']}
     now = datetime.datetime.now(TW)
     clean = []
@@ -64,7 +66,7 @@ def save(entries):
         at = datetime.datetime.fromisoformat(e['at'])
         if at < now + datetime.timedelta(minutes=10):
             return False, f"{e['post']}：時間要在現在的 10 分鐘以後"
-        clean.append({'post': e['post'], 'platforms': ','.join(plats), 'at': at.isoformat(timespec='minutes')})
+        clean.append({'post': e['post'], 'platforms': ','.join(plats), 'at': at.isoformat(timespec='minutes'), **({'auto': True} if e.get('auto') else {})})
     r = pull()
     if r.returncode:
         return False, '從 GitHub 更新失敗：' + r.stderr.strip()[-200:]
@@ -72,7 +74,9 @@ def save(entries):
     q = done + sorted(clean, key=lambda e: e['at'])
     path = os.path.join(ROOT, 'social', 'schedule.json')
     json.dump(q, open(path, 'w'), ensure_ascii=False, indent=1); open(path, 'a').write('\n')
-    git('add', 'social/schedule.json')
+    hp = os.path.join(ROOT, 'social', 'hold.json')
+    json.dump(sorted(set(h for h in hold if h in ids)), open(hp, 'w'), ensure_ascii=False, indent=1); open(hp, 'a').write('\n')
+    git('add', 'social/schedule.json', 'social/hold.json')
     if git('diff', '--cached', '--quiet').returncode == 0:
         return True, '排程沒有變動'
     summary = '、'.join(f"{e['post']} {e['at'][5:16].replace('T', ' ')}" for e in clean) or '清空'

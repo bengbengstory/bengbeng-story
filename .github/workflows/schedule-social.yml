@@ -1,5 +1,6 @@
 name: 排程發文
-# 每 15 分鐘看一次 social/schedule.json，時間到了就觸發「發社群貼文」，並把那一筆標成已發。
+# 每 15 分鐘：先把已備妥還沒排的貼文自動排進每週節奏（scripts/auto_schedule.py），
+# 再看 social/schedule.json，時間到了就觸發「發社群貼文」，並把那一筆標成已發。
 # GitHub 的排程可能晚 5～30 分鐘才跑。
 on:
   schedule:
@@ -21,6 +22,11 @@ jobs:
           set -e
           git config user.name "蹦蹦慢慢故事屋"
           git config user.email "hello@bengbengstory.com"
+          if python3 scripts/auto_schedule.py | tee /tmp/auto.txt | grep -q changed; then
+            git add social/schedule.json
+            git commit -m "自動排程：$(cut -d' ' -f2 /tmp/auto.txt | tr '\n' ' ')" && git push
+            echo "🗓️ 自動排進：$(cut -d' ' -f2- /tmp/auto.txt | tr '\n' '；')" >> "$GITHUB_STEP_SUMMARY"
+          fi
           python3 scripts/due_posts.py > /tmp/due.txt
           if [ ! -s /tmp/due.txt ]; then echo "目前沒有到時間的貼文"; exit 0; fi
           while read -r post platforms; do

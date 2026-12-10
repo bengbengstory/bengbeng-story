@@ -36,12 +36,12 @@ dialog::backdrop{background:rgba(30,30,50,.45)}.strip{display:flex;gap:8px;overf
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
 .stat{display:flex;gap:10px;margin-bottom:12px}.stat div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.stat b{font-size:22px;display:block}
 </style></head><body>
-<header><div><h1>發文排程台</h1><div class="sub">只有你的電腦看得到。排好按「儲存排程」才會生效，GitHub 可能晚 5–30 分鐘才發出。</div></div>
+<header><div><h1>發文排程台</h1><div class="sub">只有你的電腦看得到。貼文會自動排、自動發；你只要看一眼，有改動再按「儲存排程」。實際發出可能晚 5–30 分鐘。</div></div>
 <div class="sp"></div><span id="msg"></span><button id="auto">依每週節奏自動排</button><button id="save" class="primary" disabled>儲存排程</button></header>
 <main>
 <section class="panel">
  <div class="stat"><div><b id="cReady">0</b><span class="muted">已備妥・未排</span></div><div><b id="cSched">0</b><span class="muted">已排程</span></div><div><b id="cDone">0</b><span class="muted">已發佈</span></div></div>
- <h2>已備妥・還沒排</h2><div class="muted" style="margin-bottom:8px">拖到右邊的日期；或點一下貼文，再點日期。點縮圖可預覽圖和文字。</div>
+ <h2>已備妥・還沒排</h2><div class="muted" style="margin-bottom:8px">新貼文會自動排進每週節奏，時間到自動發。不想發的，點行事曆上的貼文按「移出排程」；想改時間就拖到別天。點縮圖可預覽。</div>
  <div id="ready"></div>
  <h2 style="margin-top:16px">已發佈</h2><div id="done"></div>
 </section>
@@ -61,7 +61,7 @@ const CAT={episode:'單集上線',reels:'Reels 短影音',list:'數字清單',bt
 const KIND={video:'影片',carousel:'輪播',image:'單張'};
 const RHYTHM={3:{cat:['list'],t:'20:30'},5:{cat:['episode'],t:'20:30'},6:{cat:['reels'],t:'20:30'},0:{cat:['bts','resource'],t:'20:00'}};
 const WD=['日','一','二','三','四','五','六'];const ALL='instagram,facebook,threads';
-let S=null,sched=[],dirty=false,sel=null,weekOff=0;
+let S=null,sched=[],hold=[],dirty=false,sel=null,weekOff=0;
 const $=id=>document.getElementById(id);const col=c=>`var(--${CAT[c]?c:'other'})`;
 const post=id=>S.posts.find(p=>p.id===id)||{title:id,category:'other',images:[]};
 function ymd(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
@@ -69,11 +69,11 @@ function atDate(at){return at.slice(0,10)}function atTime(at){return at.slice(11
 function mk(date,time){return `${date}T${time}:00+08:00`}
 function setMsg(t,cls=''){$('msg').textContent=t;$('msg').className=cls}
 function markDirty(){dirty=true;$('save').disabled=false;setMsg('有還沒儲存的變更')}
-async function load(){setMsg('讀取中…');try{S=await (await fetch('/api/state')).json()}catch(e){setMsg('讀不到資料，3 秒後重試','err');return setTimeout(load,3000)}setMsg('');sched=S.schedule.filter(e=>!e.done).map(e=>({...e}));dirty=false;$('save').disabled=true;draw()}
+async function load(){setMsg('讀取中…');try{S=await (await fetch('/api/state')).json()}catch(e){setMsg('讀不到資料，3 秒後重試','err');return setTimeout(load,3000)}setMsg('');sched=S.schedule.filter(e=>!e.done).map(e=>({...e}));hold=[...(S.hold||[])];dirty=false;$('save').disabled=true;draw()}
 function status(id){if(sched.some(e=>e.post===id))return'sched';if(S.posted.some(e=>e.post===id)||S.schedule.some(e=>e.post===id&&e.done))return'done';return'ready'}
 function card(p,clickable){const d=document.createElement('div');d.className='pc'+(sel===p.id?' sel':'');d.draggable=clickable;
  d.innerHTML=`<img src="${p.thumb}" alt=""><div><div class="t"></div><div class="m"><span class="tag" style="background:${col(p.category)}">${CAT[p.category]||'其他'}</span>${KIND[p.kind]}${p.images.length>1?' '+p.images.length+' 張':''}</div></div>`;
- d.querySelector('.t').textContent=p.title;d.querySelector('img').onclick=e=>{e.stopPropagation();preview(p)};
+ d.querySelector('.t').textContent=p.title+(hold.includes(p.id)?'（暫停中）':'');d.querySelector('img').onclick=e=>{e.stopPropagation();preview(p)};
  if(clickable){d.onclick=()=>{sel=sel===p.id?null:p.id;draw()};d.ondragstart=e=>e.dataTransfer.setData('text',p.id)}
  return d}
 const PL={instagram:['IG','#e9624d'],facebook:['FB','#5b9bd5'],threads:['Threads','#3c3228']};
@@ -109,7 +109,7 @@ function draw(){drawStats();
   const r=RHYTHM[d.getDay()];
   S.posted.filter(e=>atDate(e.at)===ds).forEach(e=>{const x=document.createElement('div');x.className='ev done';x.textContent='✓ '+post(e.post).title;c.appendChild(x)});
   sched.filter(e=>atDate(e.at)===ds).sort((a,b)=>a.at<b.at?-1:1).forEach(e=>{const p=post(e.post),x=document.createElement('div');x.className='ev';x.style.background=col(p.category);
-   x.innerHTML=`<span></span><small>${atTime(e.at)}・${e.platforms.split(',').map(s=>({instagram:'IG',facebook:'FB',threads:'Threads'})[s]).join('/')}</small>`;x.firstChild.textContent=p.title;
+   x.innerHTML=`<span></span><small>${atTime(e.at)}・${e.platforms.split(',').map(s=>({instagram:'IG',facebook:'FB',threads:'Threads'})[s]).join('/')}</small>`;x.firstChild.textContent=(e.auto?'🤖 ':'')+p.title;
    x.onclick=ev=>{ev.stopPropagation();edit(e)};x.draggable=true;x.ondragstart=ev=>ev.dataTransfer.setData('text','move:'+sched.indexOf(e));c.appendChild(x)});
   if(r&&!past&&!sched.some(e=>atDate(e.at)===ds)){const h=document.createElement('div');h.className='hint';h.style.color=col(r.cat[0]);h.textContent='建議：'+r.cat.map(k=>CAT[k]).join('／');c.appendChild(h)}
   if(!past){c.ondragover=e=>{e.preventDefault();c.classList.add('over')};c.ondragleave=()=>c.classList.remove('over');
@@ -120,15 +120,15 @@ function draw(){drawStats();
 function slotTime(ds,cat){const r=RHYTHM[new Date(ds+'T12:00').getDay()];return r&&r.cat.includes(cat)?r.t:'20:30'}
 function drop(data,ds){if(!data)return;
  if(data.startsWith('move:')){const e=sched[+data.slice(5)];e.at=mk(ds,atTime(e.at))}
- else if(!sched.some(e=>e.post===data)){const p=post(data);const e={post:data,platforms:ALL,at:mk(ds,slotTime(ds,p.category))};sched.push(e);markDirty();draw();edit(e);return}
+ else if(!sched.some(e=>e.post===data)){hold=hold.filter(h=>h!==data);const p=post(data);const e={post:data,platforms:ALL,at:mk(ds,slotTime(ds,p.category))};sched.push(e);markDirty();draw();edit(e);return}
  markDirty();draw()}
 function edit(e){const p=post(e.post),dl=$('dlg');
  dl.innerHTML=`<h2></h2><div class="row"><label>日期 <input type="date" id="eD" value="${atDate(e.at)}"></label><label>時間 <input type="time" id="eT" value="${atTime(e.at)}"></label></div>
  <div class="row">${['instagram','facebook','threads'].map(k=>`<label><input type="checkbox" value="${k}" ${e.platforms.includes(k)?'checked':''}> ${({instagram:'IG',facebook:'FB',threads:'Threads'})[k]}</label>`).join('')}</div>
- <div class="row"><button id="eOk" class="primary">確定</button><button id="ePrev">看圖和文字</button><button id="eDel">移出排程</button><button id="eX">取消</button><span id="eErr" style="color:#c0392b;font-size:13px"></span></div>`;
+ <div class="row"><button id="eOk" class="primary">確定</button><button id="ePrev">看圖和文字</button><button id="eDel">移出排程（先不發）</button><button id="eX">取消</button><span id="eErr" style="color:#c0392b;font-size:13px"></span></div>`;
  dl.querySelector('h2').textContent=p.title;dl.showModal();
  $('eX').onclick=()=>dl.close();$('ePrev').onclick=()=>{dl.close();preview(p)};
- $('eDel').onclick=()=>{sched.splice(sched.indexOf(e),1);markDirty();dl.close();draw()};
+ $('eDel').onclick=()=>{sched.splice(sched.indexOf(e),1);if(!hold.includes(e.post))hold.push(e.post);markDirty();dl.close();draw()};
  $('eOk').onclick=()=>{const pl=[...dl.querySelectorAll('input[type=checkbox]:checked')].map(i=>i.value);
   if(!pl.length){$('eErr').textContent='至少勾一個平台';return}if(!$('eD').value||!$('eT').value){$('eErr').textContent='請選日期和時間';return}
   const at=mk($('eD').value,$('eT').value);if(new Date(at)<new Date(Date.now()+6e5)){$('eErr').textContent='時間要在現在的 10 分鐘以後';return}
@@ -145,8 +145,8 @@ $('auto').onclick=()=>{const now=new Date(S.now.slice(0,16));const used=new Set(
    if(r&&r.cat.includes(p.category)&&!used.has(ds)){used.add(ds);sched.push({post:p.id,platforms:ALL,at:mk(ds,r.t)});n++;break}}});
  if(n){markDirty();draw();setMsg(`排了 ${n} 篇，看一下沒問題再按「儲存排程」`)}else setMsg('沒有可以自動排的貼文')};
 $('save').onclick=async()=>{$('save').disabled=true;setMsg('儲存中…');
- const r=await (await fetch('/api/schedule',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sched)})).json();
- if(r.ok){S=r.state;sched=S.schedule.filter(e=>!e.done).map(e=>({...e}));dirty=false;draw();setMsg(r.msg,'ok')}else{$('save').disabled=false;setMsg(r.msg,'err')}};
+ const r=await (await fetch('/api/schedule',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({schedule:sched,hold})})).json();
+ if(r.ok){S=r.state;sched=S.schedule.filter(e=>!e.done).map(e=>({...e}));hold=[...(S.hold||[])];dirty=false;draw();setMsg(r.msg,'ok')}else{$('save').disabled=false;setMsg(r.msg,'err')}};
 $('prev').onclick=()=>{weekOff--;draw()};$('next').onclick=()=>{weekOff++;draw()};$('today').onclick=()=>{weekOff=0;draw()};
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 load();
