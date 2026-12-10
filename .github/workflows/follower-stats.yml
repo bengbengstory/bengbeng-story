@@ -1,0 +1,50 @@
+name: 追蹤數統計
+# 每天晚上記一次 IG／FB／Threads 的追蹤人數到 social/stats.json，發文排程台會畫成趨勢圖和每月成長。
+on:
+  schedule:
+    - cron: "50 15 * * *"   # 台灣時間 23:50
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: schedule-social
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      G: https://graph.facebook.com/v21.0
+      T: https://graph.threads.net/v1.0
+      TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      TH: ${{ secrets.THREADS_ACCESS_TOKEN }}
+      TH_USER: ${{ vars.THREADS_USER_ID }}
+      IG_USER_ID: ${{ vars.IG_USER_ID }}
+      PAGE_ID: ${{ vars.FB_PAGE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 讀追蹤數
+        run: |
+          IG=$(curl -sS -G "$G/$IG_USER_ID" --data-urlencode "fields=followers_count" --data-urlencode "access_token=$TOKEN" | jq -r '.followers_count // empty')
+          PT=$(curl -sS -G "$G/$PAGE_ID" --data-urlencode "fields=access_token" --data-urlencode "access_token=$TOKEN" | jq -r '.access_token // empty')
+          FB=$(curl -sS -G "$G/$PAGE_ID" --data-urlencode "fields=followers_count" --data-urlencode "access_token=${PT:-$TOKEN}" | jq -r '.followers_count // empty')
+          THR=$(curl -sS -G "$T/$TH_USER/threads_insights" --data-urlencode "metric=followers_count" --data-urlencode "access_token=$TH")
+          TC=$(echo "$THR" | jq -r '.data[0].total_value.value // empty')
+          [ -n "$TC" ] || echo "Threads 讀不到：$(echo "$THR" | jq -c '.error | {message,code}' 2>/dev/null)"
+          echo "IG=$IG FB=$FB Threads=$TC"
+          echo "| 平台 | 追蹤數 |" >> "$GITHUB_STEP_SUMMARY"; echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| IG | ${IG:-讀不到} |" >> "$GITHUB_STEP_SUMMARY"; echo "| FB | ${FB:-讀不到} |" >> "$GITHUB_STEP_SUMMARY"; echo "| Threads | ${TC:-讀不到} |" >> "$GITHUB_STEP_SUMMARY"
+          python3 - "$IG" "$FB" "$TC" <<'PY'
+          import json, sys, datetime
+          P = "social/stats.json"
+          try: q = json.load(open(P))
+          except FileNotFoundError: q = []
+          day = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d")
+          v = lambda x: int(x) if x.isdigit() else None
+          row = {"date": day, "instagram": v(sys.argv[1]), "facebook": v(sys.argv[2]), "threads": v(sys.argv[3])}
+          q = [r for r in q if r["date"] != day] + [row]
+          json.dump(sorted(q, key=lambda r: r["date"]), open(P, "w"), ensure_ascii=False, indent=1); open(P, "a").write("\n")
+          PY
+      - name: 存檔
+        run: |
+          git config user.name "蹦蹦慢慢故事屋"; git config user.email "hello@bengbengstory.com"
+          git add social/stats.json
+          git commit -m "追蹤數統計 $(date -u +%F)" || exit 0
+          git pull --rebase -q && git push

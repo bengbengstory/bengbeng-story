@@ -9,6 +9,12 @@ if len(sys.argv) > 2 and sys.argv[1] == "--mark":
     for e in q:
         if e["post"] == sys.argv[2] and not e.get("done"):
             e["done"] = now.astimezone(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="minutes")
+            try:
+                h = json.load(open("social/posted.json"))
+            except FileNotFoundError:
+                h = []
+            h.append({"post": e["post"], "platforms": e.get("platforms", "instagram,facebook,threads"), "at": e["done"]})
+            json.dump(h, open("social/posted.json", "w"), ensure_ascii=False, indent=1); open("social/posted.json", "a").write("\n")
             break
     json.dump(q, open(P, "w"), ensure_ascii=False, indent=1); open(P, "a").write("\n")
 else:

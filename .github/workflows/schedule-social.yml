@@ -29,5 +29,5 @@ jobs:
             python3 scripts/due_posts.py --mark "$post"
             echo "✅ 已排出：$post（$platforms）" >> "$GITHUB_STEP_SUMMARY"
           done < /tmp/due.txt
-          git add social/schedule.json
+          git add social/schedule.json social/posted.json
           git commit -m "排程發文：$(cut -d' ' -f1 /tmp/due.txt | tr '\n' ' ')" && git push

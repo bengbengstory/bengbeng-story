@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""發文排程台：在自己電腦開一個只有自己看得到的網頁（http://127.0.0.1:8770），
+看有哪些貼文已備妥、拖到行事曆上排時間，按「儲存排程」就會更新 social/schedule.json 並推上 GitHub，
+之後由「排程發文」流程在時間到時自動發出。"""
+import datetime, glob, json, os, subprocess, sys, threading, webbrowser
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8770
+TW = datetime.timezone(datetime.timedelta(hours=8))
+SKIP = {'schedule', 'posted'}
+PLATFORMS = {'instagram', 'facebook', 'threads'}
+
+
+def git(*a):
+    return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True)
+
+
+def load(name, default):
+    try:
+        return json.load(open(os.path.join(ROOT, 'social', name + '.json')))
+    except FileNotFoundError:
+        return default
+
+
+def local(url):
+    return url.replace('https://bengbengstory.com', '') if url else ''
+
+
+def state():
+    posts = []
+    for p in sorted(glob.glob(os.path.join(ROOT, 'social', '*.json'))):
+        pid = os.path.basename(p)[:-5]
+        if pid in SKIP:
+            continue
+        c = json.load(open(p))
+        imgs = c.get('images') or ([c['image']] if c.get('image') else [])
+        kind = 'video' if c.get('video') else ('carousel' if len(imgs) > 1 else 'image')
+        posts.append({'id': pid, 'title': c.get('title', pid), 'category': c.get('category', 'other'), 'kind': kind,
+                      'thumb': local(c.get('cover') or (imgs[0] if imgs else '')), 'images': [local(u) for u in imgs],
+                      'video': local(c.get('video', '')), 'captions': {k: c.get(k, '') for k in ('instagram', 'facebook', 'threads')}})
+    return {'posts': posts, 'schedule': load('schedule', []), 'posted': load('posted', []), 'stats': load('stats', []),
+            'now': datetime.datetime.now(TW).isoformat(timespec='minutes')}
+
+
+def save(entries):
+    ids = {p['id'] for p in state()['posts']}
+    now = datetime.datetime.now(TW)
+    clean = []
+    for e in entries:
+        if e.get('post') not in ids:
+            return False, f"找不到貼文：{e.get('post')}"
+        plats = [x for x in e.get('platforms', '').split(',') if x]
+        if not plats or not set(plats) <= PLATFORMS:
+            return False, f"{e['post']}：請至少勾一個平台"
+        at = datetime.datetime.fromisoformat(e['at'])
+        if at < now + datetime.timedelta(minutes=10):
+            return False, f"{e['post']}：時間要在現在的 10 分鐘以後"
+        clean.append({'post': e['post'], 'platforms': ','.join(plats), 'at': at.isoformat(timespec='minutes')})
+    r = git('pull', '--rebase', '--autostash', '-q')
+    if r.returncode:
+        return False, '從 GitHub 更新失敗：' + r.stderr.strip()[-200:]
+    done = [e for e in load('schedule', []) if e.get('done')]
+    q = done + sorted(clean, key=lambda e: e['at'])
+    path = os.path.join(ROOT, 'social', 'schedule.json')
+    json.dump(q, open(path, 'w'), ensure_ascii=False, indent=1); open(path, 'a').write('\n')
+    git('add', 'social/schedule.json')
+    if git('diff', '--cached', '--quiet').returncode == 0:
+        return True, '排程沒有變動'
+    summary = '、'.join(f"{e['post']} {e['at'][5:16].replace('T', ' ')}" for e in clean) or '清空'
+    r = git('commit', '-q', '-m', f'更新發文排程：{summary}')
+    if r.returncode:
+        return False, '存檔失敗：' + r.stderr.strip()[-200:]
+    r = git('push', '-q')
+    if r.returncode:
+        return False, '推上 GitHub 失敗：' + r.stderr.strip()[-200:]
+    return True, f'已儲存並上傳 {len(clean)} 筆排程'
+
+
+class H(SimpleHTTPRequestHandler):
+    def __init__(self, *a, **k):
+        super().__init__(*a, directory=ROOT, **k)
+
+    def log_message(self, *a):
+        pass
+
+    def send_json(self, obj, code=200):
+        b = json.dumps(obj, ensure_ascii=False).encode()
+        self.send_response(code); self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+
+    def do_GET(self):
+        if self.path in ('/', '/index.html'):
+            self.send_response(302); self.send_header('Location', '/scripts/planner.html'); self.end_headers(); return
+        if self.path == '/api/state':
+            git('pull', '--rebase', '--autostash', '-q')
+            return self.send_json(state())
+        return super().do_GET()
+
+    def do_POST(self):
+        if self.path != '/api/schedule' or self.headers.get('Origin') not in (f'http://127.0.0.1:{PORT}', f'http://localhost:{PORT}'):
+            return self.send_json({'ok': False, 'msg': '不允許'}, 403)
+        body = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))) or b'[]')
+        ok, msg = save(body)
+        self.send_json({'ok': ok, 'msg': msg, 'state': state()})
+
+
+if __name__ == '__main__':
+    srv = ThreadingHTTPServer(('127.0.0.1', PORT), H)
+    url = f'http://127.0.0.1:{PORT}/'
+    print('發文排程台已開啟：', url, '\n關掉這個視窗就會結束。')
+    if '--no-open' not in sys.argv:
+        threading.Timer(.6, lambda: webbrowser.open(url)).start()
+    srv.serve_forever()
