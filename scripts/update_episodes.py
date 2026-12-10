@@ -51,7 +51,8 @@ for it in ET.fromstring(get(RSS)).iter("item"):
         i = name.index("？") + 1; main, sub = name[:i], name[i:]
     enc = it.find("enclosure")
     dur = int(it.findtext("itunes:duration", "0", ns) or 0)
-    img = f"social/ep{n:02d}.jpg"
+    img = f"assets/episodes/ep{n:02d}.jpg"  # 官網專用圖優先，沒有就用貼文圖
+    if not os.path.exists(os.path.join(ROOT, img)): img = f"social/ep{n:02d}.jpg"
     eps.append({
         "ep": n, "title": main, "subtitle": sub,
         "summary": summary(it.findtext("itunes:summary", "", ns) or it.findtext("description", "")),

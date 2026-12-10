@@ -490,6 +490,6 @@ a.card.entry h3 { margin: 0; }
 .ep-more { margin: 28px 0 0; }
 @media (max-width: 700px) {
   .ep-card { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
-  .ep-media { aspect-ratio: 1 / 1; }
-  .ep-media img { object-position: top; }
+  .ep-media { max-width: 420px; width: 100%; margin: 0 auto; }
+  .ep-card.playing-video .ep-media { max-width: none; }
 }
