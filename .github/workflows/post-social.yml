@@ -1,5 +1,9 @@
 name: 發社群貼文
-# 手動執行：讀 social/<post>.json（instagram / facebook / threads / image），發到選定的平台。
+# 手動執行：讀 social/<post>.json，發到選定的平台。
+# JSON 欄位：instagram / facebook / threads（文字），
+#   image（單張圖網址）或 images（多張圖網址陣列，2～10 張 → 輪播），
+#   threads_reply（選填：Threads 發文後自動留的第一則留言，例如收聽連結）。
+# platforms 填 none 只會檢查圖片，不會發文。
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +11,7 @@ on:
         description: "貼文檔名（social/ 底下，不含 .json），例如 ep01"
         required: true
       platforms:
-        description: "要發的平台，用逗號分隔：instagram,facebook,threads"
+        description: "要發的平台，用逗號分隔：instagram,facebook,threads（填 none 只檢查圖片）"
         required: true
         default: "instagram,facebook,threads"
 
@@ -25,10 +29,13 @@ jobs:
       - name: 確認圖片可公開讀取
         run: |
           set -e
-          IMG=$(jq -r .image "$POST_FILE")
-          code=$(curl -s -o /dev/null -w "%{http_code}" "$IMG")
-          echo "圖片 $IMG → $code"
-          test "$code" = 200
+          jq -r '(.images // [.image])[]' "$POST_FILE" > /tmp/imgs.txt
+          n=$(wc -l < /tmp/imgs.txt); echo "共 $n 張圖"
+          test "$n" -ge 1 && test "$n" -le 10 || { echo "圖片要 1～10 張"; exit 1; }
+          while read -r IMG; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$IMG")
+            echo "圖片 $IMG → $code"; test "$code" = 200
+          done < /tmp/imgs.txt
 
       - name: Instagram
         if: contains(inputs.platforms, 'instagram')
@@ -37,13 +44,27 @@ jobs:
           IG_USER_ID: ${{ vars.IG_USER_ID }}
         run: |
           set -e
-          IMG=$(jq -r .image "$POST_FILE"); CAP=$(jq -r .instagram "$POST_FILE")
-          cid=$(curl -sS -X POST "$G/$IG_USER_ID/media" --data-urlencode "image_url=$IMG" --data-urlencode "caption=$CAP" --data-urlencode "access_token=$TOKEN" | jq -r '.id // empty')
+          CAP=$(jq -r .instagram "$POST_FILE")
+          wait_ready() {
+            for i in $(seq 1 30); do
+              st=$(curl -sS -G "$G/$1" --data-urlencode "fields=status_code" --data-urlencode "access_token=$TOKEN" | jq -r .status_code)
+              echo "IG 容器 $1 狀態：$st"; [ "$st" = FINISHED ] && return 0; [ "$st" = ERROR ] && return 1; sleep 5
+            done; return 1
+          }
+          mapfile -t IMGS < /tmp/imgs.txt
+          if [ "${#IMGS[@]}" -eq 1 ]; then
+            cid=$(curl -sS -X POST "$G/$IG_USER_ID/media" --data-urlencode "image_url=${IMGS[0]}" --data-urlencode "caption=$CAP" --data-urlencode "access_token=$TOKEN" | jq -r '.id // empty')
+          else
+            kids=()
+            for IMG in "${IMGS[@]}"; do
+              k=$(curl -sS -X POST "$G/$IG_USER_ID/media" --data-urlencode "image_url=$IMG" --data-urlencode "is_carousel_item=true" --data-urlencode "access_token=$TOKEN" | jq -r '.id // empty')
+              test -n "$k" || { echo "建立 IG 輪播子項目失敗：$IMG"; exit 1; }
+              wait_ready "$k"; kids+=("$k")
+            done
+            cid=$(curl -sS -X POST "$G/$IG_USER_ID/media" --data-urlencode "media_type=CAROUSEL" --data-urlencode "children=$(IFS=,; echo "${kids[*]}")" --data-urlencode "caption=$CAP" --data-urlencode "access_token=$TOKEN" | jq -r '.id // empty')
+          fi
           test -n "$cid" || { echo "建立 IG 容器失敗"; exit 1; }
-          for i in $(seq 1 20); do
-            st=$(curl -sS -G "$G/$cid" --data-urlencode "fields=status_code" --data-urlencode "access_token=$TOKEN" | jq -r .status_code)
-            echo "IG 容器狀態：$st"; [ "$st" = FINISHED ] && break; [ "$st" = ERROR ] && exit 1; sleep 5
-          done
+          wait_ready "$cid"
           mid=$(curl -sS -X POST "$G/$IG_USER_ID/media_publish" --data-urlencode "creation_id=$cid" --data-urlencode "access_token=$TOKEN" | jq -r '.id // empty')
           test -n "$mid" || { echo "IG 發布失敗"; exit 1; }
           link=$(curl -sS -G "$G/$mid" --data-urlencode "fields=permalink" --data-urlencode "access_token=$TOKEN" | jq -r .permalink)
@@ -56,11 +77,24 @@ jobs:
           PAGE_ID: ${{ vars.FB_PAGE_ID }}
         run: |
           set -e
-          IMG=$(jq -r .image "$POST_FILE"); MSG=$(jq -r .facebook "$POST_FILE")
+          MSG=$(jq -r .facebook "$POST_FILE")
           PT=$(curl -sS -G "$G/$PAGE_ID" --data-urlencode "fields=access_token" --data-urlencode "access_token=$TOKEN" | jq -r '.access_token // empty')
           test -n "$PT" || { echo "取得專頁權杖失敗"; exit 1; }
-          res=$(curl -sS -X POST "$G/$PAGE_ID/photos" --data-urlencode "url=$IMG" --data-urlencode "message=$MSG" --data-urlencode "access_token=$PT")
-          pid=$(echo "$res" | jq -r '.post_id // empty')
+          mapfile -t IMGS < /tmp/imgs.txt
+          if [ "${#IMGS[@]}" -eq 1 ]; then
+            res=$(curl -sS -X POST "$G/$PAGE_ID/photos" --data-urlencode "url=${IMGS[0]}" --data-urlencode "message=$MSG" --data-urlencode "access_token=$PT")
+            pid=$(echo "$res" | jq -r '.post_id // empty')
+          else
+            args=(); i=0
+            for IMG in "${IMGS[@]}"; do
+              r=$(curl -sS -X POST "$G/$PAGE_ID/photos" --data-urlencode "url=$IMG" --data-urlencode "published=false" --data-urlencode "access_token=$PT")
+              fid=$(echo "$r" | jq -r '.id // empty')
+              test -n "$fid" || { echo "FB 上傳圖片失敗：$(echo "$r" | jq -c '.error | {message,code}')"; exit 1; }
+              args+=(--data-urlencode "attached_media[$i]={\"media_fbid\":\"$fid\"}"); i=$((i+1))
+            done
+            res=$(curl -sS -X POST "$G/$PAGE_ID/feed" --data-urlencode "message=$MSG" "${args[@]}" --data-urlencode "access_token=$PT")
+            pid=$(echo "$res" | jq -r '.id // empty')
+          fi
           test -n "$pid" || { echo "FB 發布失敗：$(echo "$res" | jq -c '.error | {message,code}')"; exit 1; }
           echo "✅ FB：https://www.facebook.com/$pid" | tee -a "$GITHUB_STEP_SUMMARY"
 
@@ -72,11 +106,33 @@ jobs:
         run: |
           set -e
           TH=$(printf %s "$TH" | tr -d '[:space:]')
-          IMG=$(jq -r .image "$POST_FILE"); TXT=$(jq -r .threads "$POST_FILE")
-          cid=$(curl -sS -X POST "$T/$TH_USER/threads" --data-urlencode "media_type=IMAGE" --data-urlencode "image_url=$IMG" --data-urlencode "text=$TXT" --data-urlencode "access_token=$TH" | jq -r '.id // empty')
+          TXT=$(jq -r .threads "$POST_FILE"); REPLY=$(jq -r '.threads_reply // empty' "$POST_FILE")
+          mapfile -t IMGS < /tmp/imgs.txt
+          if [ "${#IMGS[@]}" -eq 1 ]; then
+            cid=$(curl -sS -X POST "$T/$TH_USER/threads" --data-urlencode "media_type=IMAGE" --data-urlencode "image_url=${IMGS[0]}" --data-urlencode "text=$TXT" --data-urlencode "access_token=$TH" | jq -r '.id // empty')
+          else
+            kids=()
+            for IMG in "${IMGS[@]}"; do
+              k=$(curl -sS -X POST "$T/$TH_USER/threads" --data-urlencode "media_type=IMAGE" --data-urlencode "image_url=$IMG" --data-urlencode "is_carousel_item=true" --data-urlencode "access_token=$TH" | jq -r '.id // empty')
+              test -n "$k" || { echo "建立 Threads 輪播子項目失敗：$IMG"; exit 1; }
+              kids+=("$k")
+            done
+            sleep 20
+            cid=$(curl -sS -X POST "$T/$TH_USER/threads" --data-urlencode "media_type=CAROUSEL" --data-urlencode "children=$(IFS=,; echo "${kids[*]}")" --data-urlencode "text=$TXT" --data-urlencode "access_token=$TH" | jq -r '.id // empty')
+          fi
           test -n "$cid" || { echo "建立 Threads 容器失敗"; exit 1; }
           sleep 30
           tid=$(curl -sS -X POST "$T/$TH_USER/threads_publish" --data-urlencode "creation_id=$cid" --data-urlencode "access_token=$TH" | jq -r '.id // empty')
           test -n "$tid" || { echo "Threads 發布失敗"; exit 1; }
           link=$(curl -sS -G "$T/$tid" --data-urlencode "fields=permalink" --data-urlencode "access_token=$TH" | jq -r .permalink)
           echo "✅ Threads：$link" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -n "$REPLY" ]; then
+            rc=$(curl -sS -X POST "$T/$TH_USER/threads" --data-urlencode "media_type=TEXT" --data-urlencode "text=$REPLY" --data-urlencode "reply_to_id=$tid" --data-urlencode "access_token=$TH" | jq -r '.id // empty')
+            if [ -n "$rc" ]; then
+              sleep 15
+              rid=$(curl -sS -X POST "$T/$TH_USER/threads_publish" --data-urlencode "creation_id=$rc" --data-urlencode "access_token=$TH" | jq -r '.id // empty')
+              [ -n "$rid" ] && echo "✅ Threads 第一則留言已發" | tee -a "$GITHUB_STEP_SUMMARY" || echo "⚠️ Threads 留言發布失敗（主文已發成功）" | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              echo "⚠️ Threads 留言建立失敗（主文已發成功）" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
