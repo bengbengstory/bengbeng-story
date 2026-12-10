@@ -22,5 +22,17 @@
   "platforms": "instagram,facebook,threads",
   "at": "2026-12-23T20:30+08:00",
   "auto": true
+ },
+ {
+  "post": "list03",
+  "platforms": "instagram,facebook,threads",
+  "at": "2026-12-30T20:30+08:00",
+  "auto": true
+ },
+ {
+  "post": "list04",
+  "platforms": "instagram,facebook,threads",
+  "at": "2027-01-06T20:30+08:00",
+  "auto": true
  }
 ]
