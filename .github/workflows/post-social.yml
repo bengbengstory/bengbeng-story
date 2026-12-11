@@ -39,6 +39,11 @@ jobs:
             done
             : > /tmp/imgs.txt; exit 0
           fi
+          if ! jq -e '.images // .image' "$POST_FILE" >/dev/null; then
+            echo "純文字貼文（不能發 IG）"
+            case "${{ inputs.platforms }}" in *instagram*) echo "IG 需要圖片"; exit 1;; esac
+            : > /tmp/imgs.txt; exit 0
+          fi
           jq -r '(.images // [.image])[]' "$POST_FILE" > /tmp/imgs.txt
           n=$(wc -l < /tmp/imgs.txt); echo "共 $n 張圖"
           test "$n" -ge 1 && test "$n" -le 10 || { echo "圖片要 1～10 張"; exit 1; }
@@ -124,6 +129,11 @@ jobs:
           fi
           test -n "$pid" || { echo "FB 發布失敗：$(echo "$res" | jq -c '.error | {message,code}')"; exit 1; }
           echo "✅ FB：https://www.facebook.com/$pid" | tee -a "$GITHUB_STEP_SUMMARY"
+          FBR=$(jq -r '.facebook_reply // empty' "$POST_FILE")
+          if [ -n "$FBR" ] && [ ! -f /tmp/video.txt ]; then
+            cr=$(curl -sS -X POST "$G/$pid/comments" --data-urlencode "message=$FBR" --data-urlencode "access_token=$PT" | jq -r '.id // empty')
+            [ -n "$cr" ] && echo "✅ FB 第一則留言已發" | tee -a "$GITHUB_STEP_SUMMARY" || echo "⚠️ FB 留言失敗（主文已發成功）" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Threads
         if: contains(inputs.platforms, 'threads')
