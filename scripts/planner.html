@@ -64,7 +64,7 @@ dialog.read{max-width:880px;width:96vw;height:94vh;padding:0;overflow:hidden}
   <div class="stat" id="fol" style="margin-top:8px"></div><svg id="chart" viewBox="0 0 700 160" style="width:100%;height:160px"></svg><div id="months"></div></div>
  <div class="panel" style="margin-bottom:16px"><h2>每週建議節奏</h2>
   <div class="legend" id="legend"></div><div class="rhythm" id="rhythm"></div>
-  <div class="muted">一週 3–4 篇：週三實用清單、週五新單集、週六 Reels、週日幕後或百寶箱（隔週輪流）。一、二、四休息，只發限時動態。</div></div>
+  <div class="muted">一週 3–4 篇：週二實用清單、週五新單集、週六 Reels、週日幕後或百寶箱（隔週輪流）。週三可以自己發「媽媽有感」Threads（想寫再寫）；一、四休息。</div></div>
  <div class="panel"><div class="row" style="margin-top:0"><h2 style="margin:0">行事曆</h2><span class="sp" style="flex:1"></span>
   <button id="prev">← 上週</button><button id="today">本週</button><button id="next">下週 →</button></div>
   <div class="week" id="cal"></div></div>
@@ -73,7 +73,7 @@ dialog.read{max-width:880px;width:96vw;height:94vh;padding:0;overflow:hidden}
 <script>
 const CAT={episode:'單集上線',reels:'Reels 短影音',list:'數字清單',bts:'幕後花絮',resource:'百寶箱資源',other:'其他'};
 const KIND={video:'影片',carousel:'輪播',image:'單張'};
-const RHYTHM={3:{cat:['list'],t:'20:30'},5:{cat:['episode'],t:'20:30'},6:{cat:['reels'],t:'20:30'},0:{cat:['bts','resource'],t:'20:00'}};
+const RHYTHM={2:{cat:['list'],t:'20:30'},5:{cat:['episode'],t:'20:30'},6:{cat:['reels'],t:'20:30'},0:{cat:['bts','resource'],t:'20:00'}};
 const WD=['日','一','二','三','四','五','六'];const ALL='instagram,facebook,threads';
 let S=null,sched=[],hold=[],dirty=false,sel=null,weekOff=0;
 const $=id=>document.getElementById(id);const col=c=>`var(--${CAT[c]?c:'other'})`;
@@ -138,7 +138,7 @@ function draw(){drawStats();drawScripts();
  $('ready').innerHTML='';ready.forEach(p=>$('ready').appendChild(card(p,true)));if(!ready.length)$('ready').innerHTML='<div class="muted">都排好了</div>';
  $('done').innerHTML='';done.forEach(p=>{const c=card(p,false);c.style.opacity=.7;c.style.cursor='default';$('done').appendChild(c)});
  $('legend').innerHTML=Object.entries(CAT).filter(([k])=>k!=='other').map(([k,v])=>`<span><span class="tag" style="background:${col(k)}">&nbsp;</span>${v}</span>`).join('');
- $('rhythm').innerHTML=[1,2,3,4,5,6,0].map(w=>{const r=RHYTHM[w];return `<div><b>週${WD[w]}</b>${r?r.cat.map(c=>`<span class="tag" style="background:${col(c)}">${CAT[c]}</span>`).join('')+`<br>${r.t}`:'休息・限動'}</div>`}).join('');
+ $('rhythm').innerHTML=[1,2,3,4,5,6,0].map(w=>{const r=RHYTHM[w];return `<div><b>週${WD[w]}</b>${r?r.cat.map(c=>`<span class="tag" style="background:${col(c)}">${CAT[c]}</span>`).join('')+`<br>${r.t}`:(w===3?'媽媽有感<br>（自己發）':'休息・限動')}</div>`}).join('');
  const cal=$('cal');cal.innerHTML='';[1,2,3,4,5,6,0].forEach(w=>{const h=document.createElement('div');h.className='dh';h.textContent='週'+WD[w];cal.appendChild(h)});
  const now=new Date(S.now.slice(0,16));const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7)+weekOff*7);
  for(let i=0;i<28;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const ds=ymd(d),past=ds<ymd(now);

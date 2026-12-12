@@ -3,7 +3,7 @@
 social/hold.json 裡的貼文（在排程台按「移出排程」的）不會被自動排。有變動時印出 changed。"""
 import datetime, glob, json, os
 TW = datetime.timezone(datetime.timedelta(hours=8))
-RHYTHM = {2: (['list'], '20:30'), 4: (['episode'], '20:30'), 5: (['reels'], '20:30'), 6: (['bts', 'resource', 'other'], '20:00')}  # 週一=0
+RHYTHM = {1: (['list'], '20:30'), 4: (['episode'], '20:30'), 5: (['reels'], '20:30'), 6: (['bts', 'resource', 'other'], '20:00')}  # 週一=0
 ORDER = ['episode', 'list', 'reels', 'bts', 'resource', 'other']
 
 def load(n, d):
