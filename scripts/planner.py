@@ -65,8 +65,67 @@ def state():
         posts.append({'id': pid, 'title': c.get('title', pid), 'category': c.get('category', 'other'), 'kind': kind,
                       'thumb': local(c.get('cover') or (imgs[0] if imgs else '')), 'images': [local(u) for u in imgs],
                       'video': local(c.get('video', '')), 'captions': {k: c.get(k, '') for k in ('instagram', 'facebook', 'threads')}})
-    return {'posts': posts, 'scripts': scripts(), 'schedule': load('schedule', []), 'posted': load('posted', []), 'stats': load('stats', []), 'hold': load('hold', []),
+    return {'posts': posts, 'scripts': scripts(), 'schedule': load('schedule', []), 'posted': load('posted', []), 'stats': load('stats', []), 'hold': load('hold', []), 'trial': {**TRIAL_INFO, 'list': trial_load()},
             'now': datetime.datetime.now(TW).isoformat(timespec='minutes')}
+
+
+# ---- 徵求報名（個資只存在這台電腦的「音檔/徵求」資料夾，音檔/ 不進 git，絕不上傳）----
+TRIAL_DIR = os.path.join(ROOT, '音檔', '徵求')
+TRIAL_FILE = os.path.join(TRIAL_DIR, '報名資料.json')
+TRIAL_INFO = {'deadline': '2026-12-27', 'slots': 3}
+FIELDS = ['nick', 'age', 'likes', 'theme', 'detail', 'email', 'social']
+
+
+def trial_load():
+    try:
+        return json.load(open(TRIAL_FILE, encoding='utf-8'))
+    except FileNotFoundError:
+        return []
+
+
+def trial_save(lst):
+    os.makedirs(TRIAL_DIR, exist_ok=True)
+    json.dump(lst, open(TRIAL_FILE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+def parse_mail(text):
+    """把 FormSubmit 寄來的報名信（整封複製貼上）拆成欄位。"""
+    keys = FIELDS + ['consent', '_subject', '_template', '_honey', '_autoresponse', 'Name', 'Value']
+    pat = re.compile(r'^\s*(' + '|'.join(map(re.escape, keys)) + r')\s*[:：\t ]\s*(.*)$')
+    out, cur = {}, None
+    for line in text.splitlines():
+        m = pat.match(line)
+        if m:
+            cur = m.group(1); out[cur] = m.group(2).strip(); continue
+        if cur and line.strip():
+            out[cur] = (out[cur] + '\n' + line.strip()).strip()
+    return {k: out.get(k, '') for k in FIELDS}
+
+
+def trial_action(body):
+    lst = trial_load()
+    act = body.get('act')
+    now = datetime.datetime.now(TW)
+    if act == 'add':
+        a = parse_mail(body.get('text', ''))
+        if not (a['nick'] or a['theme']):
+            return False, '看不懂這封信，請把整封報名信（含 nick、theme 那幾行）複製貼上', lst
+        if any(x.get('nick') == a['nick'] and x.get('email') == a['email'] for x in lst):
+            return False, '這份報名已經加過了', lst
+        a.update(id=now.strftime('%Y%m%d%H%M%S%f'), added=now.strftime('%m/%d'), status='new', note='')
+        lst.append(a); trial_save(lst)
+        return True, f"已加入 {a['nick'] or '一份報名'}", lst
+    for x in lst:
+        if x.get('id') == body.get('id'):
+            if act == 'status' and body.get('status') in ('new', 'pick', 'wait', 'no'):
+                x['status'] = body['status']
+            elif act == 'note':
+                x['note'] = str(body.get('note', ''))[:2000]
+            elif act == 'delete':
+                lst.remove(x)
+            trial_save(lst)
+            return True, '已更新', lst
+    return False, '找不到這份報名', lst
 
 
 def save(body):
@@ -128,6 +187,9 @@ class H(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
+        if self.path == '/api/trial' and self.headers.get('Origin') in (f'http://127.0.0.1:{PORT}', f'http://localhost:{PORT}'):
+            ok, msg, lst = trial_action(json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))) or b'{}'))
+            return self.send_json({'ok': ok, 'msg': msg, 'list': lst})
         if self.path != '/api/schedule' or self.headers.get('Origin') not in (f'http://127.0.0.1:{PORT}', f'http://localhost:{PORT}'):
             return self.send_json({'ok': False, 'msg': '不允許'}, 403)
         body = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))) or b'[]')

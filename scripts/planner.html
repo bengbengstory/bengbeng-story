@@ -38,6 +38,13 @@ dialog::backdrop{background:rgba(30,30,50,.45)}.strip{display:flex;gap:8px;overf
 .sc:hover{border-color:var(--navy)}.sc .ep{background:var(--navy);color:#f9eed9;border-radius:8px;padding:4px 8px;font-weight:700;font-size:13px}
 .sc .t{font-weight:600;flex:1;line-height:1.35}.sc .d{font-size:12px;color:var(--mute);text-align:right;white-space:nowrap}
 .sc .d b{display:block;color:var(--reels);font-size:13px}
+.tr-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}.tr-top b{font-size:20px}
+.tr{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;cursor:pointer}
+.tr .n{font-weight:700;white-space:nowrap}.tr .th{flex:1;font-size:13px;color:#555;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.chip{font-size:12px;padding:2px 8px;border-radius:99px;white-space:nowrap;color:#fff}.st-new{background:#9a9a9a}.st-pick{background:#3f9a63}.st-wait{background:#e0a100}.st-no{background:#c9c9c9;color:#555}
+.tdl dt{font-size:12px;color:#888;margin-top:10px}.tdl dd{margin:2px 0 0;white-space:pre-wrap;font-size:15px}
+.stbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.stbtn button.on{outline:3px solid #f6c448}
+textarea.paste{width:100%;min-height:220px;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
 dialog.read{max-width:880px;width:96vw;height:94vh;padding:0;overflow:hidden}
 .rbar{display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--navy);color:#f9eed9;position:sticky;top:0}
 .rbar .sp{flex:1}.rbar button{padding:4px 10px}
@@ -60,6 +67,8 @@ dialog.read{max-width:880px;width:96vw;height:94vh;padding:0;overflow:hidden}
 </section>
 <section>
  <div class="panel" style="margin-bottom:16px"><h2>🎙️ 接下來要錄的稿</h2><div class="muted" style="margin-bottom:8px">點開就是大字的錄音稿，對著稿說就好，不用照唸。錄好的檔案放進「音檔」資料夾，其他交給 Claude。</div><div id="scripts"></div></div>
+<div class="panel" style="margin-bottom:16px" id="trialP"><div class="row" style="margin-top:0"><h2 style="margin:0">📮 徵求 3 個家庭</h2><span class="sp" style="flex:1"></span><button id="trAdd">貼上報名信</button></div>
+  <div class="muted" style="margin:6px 0 8px">收到報名信，整封複製貼到這裡就會整理好。資料只存在這台電腦，不會上傳。</div><div id="trial"></div></div>
  <div class="panel" style="margin-bottom:16px"><h2>成果追蹤</h2><div class="muted">每天晚上 23:50 自動記一次追蹤人數。</div>
   <div class="stat" id="fol" style="margin-top:8px"></div><svg id="chart" viewBox="0 0 700 160" style="width:100%;height:160px"></svg><div id="months"></div></div>
  <div class="panel" style="margin-bottom:16px"><h2>每週建議節奏</h2>
@@ -132,7 +141,31 @@ function drawScripts(){const box=$('scripts');box.innerHTML='';const sc=S.script
    when=`<b>${n>0?'還有 '+n+' 天上線':n===0?'今天上線':'已過上線日'}</b>${dt.getMonth()+1}/${dt.getDate()} 上線・建議 ${rec.getMonth()+1}/${rec.getDate()} 前錄好`}
   d.innerHTML=`<span class="ep">${x.ep}</span><span class="t"></span><span class="d">${when}</span>`;
   d.querySelector('.t').textContent=x.title.replace(/^EP\d+｜/,'');d.onclick=()=>readScript(x);box.appendChild(d)})}
-function draw(){drawStats();drawScripts();
+
+const TST={new:'待看',pick:'入選',wait:'備取',no:'婉拒'},TF={nick:'暱稱',age:'年齡',likes:'最喜歡',theme:'想要的故事',detail:'家裡的小細節',email:'Email',social:'社群帳號'};
+async function trialPost(b){const r=await (await fetch('/api/trial',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})).json();
+ if(r.list)S.trial.list=r.list;drawTrial();setMsg(r.msg,r.ok?'':'err');return r}
+function drawTrial(){const T=S.trial||{list:[]},box=$('trial'),L=T.list||[];
+ const today=new Date(S.now.slice(0,10)+'T00:00'),dl=new Date(T.deadline+'T00:00'),n=Math.round((dl-today)/864e5);
+ const pick=L.filter(x=>x.status==='pick').length,todo=L.filter(x=>x.status==='new').length;
+ box.innerHTML=`<div class="tr-top"><span>${n>0?`還有 <b>${n}</b> 天截止（${dl.getMonth()+1}/${dl.getDate()}）`:n===0?'<b>今天截止</b>':'<b>已截止</b>，可以挑人了'}</span><span>收到 <b>${L.length}</b> 份</span><span>入選 <b>${pick}</b> / ${T.slots}</span>${todo?`<span class="chip st-new">${todo} 份待看</span>`:''}</div>`;
+ if(!L.length){box.insertAdjacentHTML('beforeend','<div class="muted">還沒有人報名。</div>');return}
+ const ord={pick:0,new:1,wait:2,no:3};[...L].sort((a,b)=>ord[a.status]-ord[b.status]).forEach(x=>{const d=document.createElement('div');d.className='tr';
+  d.innerHTML=`<span class="chip st-${x.status}">${TST[x.status]}</span><span class="n"></span><span class="th"></span>`;
+  d.querySelector('.n').textContent=(x.nick||'（沒填暱稱）')+(x.age?'・'+x.age:'');d.querySelector('.th').textContent=x.theme;d.onclick=()=>trialOpen(x.id);box.appendChild(d)})}
+function trialOpen(id){const x=S.trial.list.find(a=>a.id===id);if(!x)return;const dl=$('dlg');dl.className='';
+ dl.innerHTML=`<h2></h2><div class="muted">${x.added} 收到</div><dl class="tdl">${Object.keys(TF).map(k=>`<dt>${TF[k]}</dt><dd data-k="${k}"></dd>`).join('')}</dl>
+ <dt class="muted" style="margin-top:12px;font-size:12px">我的備註</dt><textarea class="paste" id="trN" style="min-height:70px" placeholder="例如：主題很適合做成一集、孩子年齡剛好"></textarea>
+ <div class="stbtn">${Object.entries(TST).map(([k,v])=>`<button data-s="${k}" class="${x.status===k?'on':''}">${v}</button>`).join('')}<span class="sp" style="flex:1"></span><button id="trDel">刪除</button><button id="trX">關閉</button></div>`;
+ dl.querySelector('h2').textContent=x.nick||'報名';dl.querySelectorAll('dd').forEach(e=>e.textContent=x[e.dataset.k]||'—');$('trN').value=x.note||'';
+ dl.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{await trialPost({act:'status',id,status:b.dataset.s});trialOpen(id)});
+ $('trN').onchange=()=>trialPost({act:'note',id,note:$('trN').value});
+ $('trDel').onclick=async()=>{if(confirm('確定刪除這份報名？')){await trialPost({act:'delete',id});dl.close()}};
+ $('trX').onclick=()=>dl.close();if(!dl.open)dl.showModal()}
+function trialPaste(){const dl=$('dlg');dl.className='';
+ dl.innerHTML=`<h2>貼上報名信</h2><div class="muted">打開「【徵求報名】」那封信，全選（⌘A）→ 複製（⌘C）→ 貼在下面（⌘V）。</div><textarea class="paste" id="trT" style="margin-top:10px"></textarea><div class="muted" id="trE" style="color:#c0392b"></div><div class="row"><button class="primary" id="trOk">加入</button><button id="trC">取消</button></div>`;
+ $('trOk').onclick=async()=>{const r=await trialPost({act:'add',text:$('trT').value});if(r.ok)dl.close();else $('trE').textContent=r.msg};$('trC').onclick=()=>dl.close();dl.showModal();$('trT').focus()}
+function draw(){drawStats();drawScripts();drawTrial();
  const ready=S.posts.filter(p=>status(p.id)==='ready'),done=S.posts.filter(p=>status(p.id)==='done');
  $('cReady').textContent=ready.length;$('cSched').textContent=sched.length;$('cDone').textContent=done.length;
  $('ready').innerHTML='';ready.forEach(p=>$('ready').appendChild(card(p,true)));if(!ready.length)$('ready').innerHTML='<div class="muted">都排好了</div>';
@@ -176,6 +209,7 @@ function preview(p){const dl=$('dlg');
  <div class="caps">${['instagram','facebook','threads'].map(k=>`<div><b>${({instagram:'IG',facebook:'FB',threads:'Threads'})[k]}</b><pre data-k="${k}"></pre></div>`).join('')}</div><div class="row"><button id="pX">關閉</button></div>`;
  dl.querySelector('h2').textContent=p.title;dl.querySelectorAll('pre').forEach(x=>x.textContent=p.captions[x.dataset.k]||'（沒有）');
  dl.showModal();$('pX').onclick=()=>dl.close()}
+$('trAdd').onclick=trialPaste;
 $('auto').onclick=()=>{const now=new Date(S.now.slice(0,16));const used=new Set(sched.map(e=>atDate(e.at)));let n=0;
  const order=['list','episode','reels','bts','resource'];
  S.posts.filter(p=>status(p.id)==='ready').sort((a,b)=>order.indexOf(a.category)-order.indexOf(b.category)).forEach(p=>{
