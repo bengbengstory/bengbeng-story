@@ -11,6 +11,10 @@ window.SITE_CONFIG = {
   // 「單筆贊助 NT$300」直接結帳連結
   sponsorCheckout: "https://bengbengstory.firstory.cc/checkout?planId=01a24d90-dd56-fafa-3cbc-82d7274fa7be",
 
+  // 專屬故事訂製（早鳥）結帳連結
+  storyPublicCheckout: "https://bengbengstory.firstory.cc/checkout?planId=01a26b17-aaf0-6c1a-c028-826e97f0afca",
+  storyPrivateCheckout: "https://bengbengstory.firstory.cc/checkout?planId=01a26b18-cf7e-c9cc-105c-5bbf9ebcccb3",
+
   // 收聽平台
   spotify: "https://open.spotify.com/show/4suPO1zJinu50XdU740kb0",
   apple: "https://podcasts.apple.com/tw/podcast/id6843921118",

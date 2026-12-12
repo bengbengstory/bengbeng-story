@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>徵求 3 個家庭・免費專屬故事｜蹦蹦慢慢故事屋</title>
+  <meta name="description" content="蹦蹦慢慢故事屋徵求 3 個家庭，免費為孩子量身寫一個專屬故事，陪他度過成長路上的小關卡。">
+  <meta property="og:title" content="徵求 3 個家庭・免費專屬故事｜蹦蹦慢慢故事屋">
+  <meta property="og:description" content="告訴我們孩子最近遇到的小關卡，我們為他寫一個專屬故事。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bengbengstory.com/trial/">
+  <meta property="og:image" content="https://bengbengstory.com/assets/og-image.jpg">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=13">
+  <style>
+    .why div, .steps li, form.order, .faq details, .plan { color: var(--ink); }
+    .sec-lead { color: rgba(255,255,255,.92) !important; }
+    .limit-note { margin: 14px 0 0; font-weight: 700; color: var(--accent-dark); }
+    .limit-pill { display: inline-block; background: #fff; color: var(--accent-dark); border-radius: 999px; padding: 2px 12px; margin-right: 6px; }
+    .no-edit { margin: 0; background: #fff4e5; border: 1.5px solid #f5c98a; color: #8a5a00; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: .95rem; }
+    form.order, form.order * { box-sizing: border-box; min-width: 0; }
+    form.order input:not([type=radio]):not([type=checkbox]), form.order select, form.order textarea { width: 100%; }
+    @media (max-width: 520px) { form.order { padding: 18px; } .radio-row label { flex: 1 1 100%; } }
+    .early { color: var(--accent-dark); }
+    .tier-price del { color: #aaa; font-size: 1rem; font-weight: 700; margin-left: 6px; }
+    .early-box { background: #fff; color: var(--ink); border: 2px dashed var(--accent); border-radius: 18px; padding: 14px 18px; margin: 0 auto 18px; max-width: 880px; box-sizing: border-box; line-height: 1.7; }
+    .early-left { display: inline-block; background: #fff3f1; color: var(--accent-dark); border-radius: 999px; padding: 0 10px; font-weight: 700; }
+    .draft-bar { background: #fff4c2; color: #6b5200; text-align: center; padding: 8px 12px; font-size: .9rem; font-weight: 700; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+    .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 8px 0 8px; }
+    .why div { background: #fff; border: 1px solid #ececec; border-radius: 18px; padding: 18px 18px 16px; box-shadow: var(--shadow); }
+    .why b { display: block; font-size: 1.05rem; margin: 6px 0 4px; }
+    .why p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .why .ic { font-size: 1.8rem; }
+    .topics { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 10px 0 0; }
+    .topics span { background: #fff; border: 1.5px solid #f3c9c1; color: var(--accent-dark); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .95rem; }
+    .plan-body ul { margin: 4px 0 14px; padding: 0; list-style: none; color: var(--ink); }
+    .plan-body li { padding-left: 1.5em; position: relative; margin: 6px 0; line-height: 1.5; }
+    .plan-body li::before { content: "🌟"; position: absolute; left: 0; font-size: .85em; top: .1em; }
+    .plan-tag { display: inline-block; align-self: flex-start; background: var(--accent); color: #fff; font-weight: 800; font-size: .8rem; border-radius: 999px; padding: 3px 10px; }
+    .plan-ic { font-size: 2.4rem; line-height: 1; }
+    .steps { counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 0; list-style: none; margin: 8px 0 0; }
+    .steps li { background: #fff; border: 1px solid #ececec; border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+    .steps li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 800; margin-bottom: 8px; }
+    .steps b { display: block; margin-bottom: 4px; }
+    .steps p { margin: 0; color: var(--muted); font-size: .92rem; }
+    form.order { background: #fff; border: 1px solid #ececec; border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; display: grid; gap: 16px; max-width: 640px; margin: 0 auto; text-align: left; }
+    form.order label { display: grid; gap: 6px; font-weight: 700; }
+    form.order small { color: var(--muted); font-weight: 400; }
+    form.order input, form.order select, form.order textarea { font: inherit; padding: 11px 13px; border: 1.5px solid #ddd; border-radius: 12px; background: #fafafa; }
+    form.order textarea { min-height: 90px; resize: vertical; }
+    .radio-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .radio-row label { display: flex; align-items: center; gap: 8px; border: 1.5px solid #ddd; border-radius: 12px; padding: 10px 14px; font-weight: 700; cursor: pointer; background: #fafafa; }
+    .radio-row label:has(input:checked) { border-color: var(--accent); background: #fff3f1; }
+    .week-full { color: #aaa; }
+    .faq details { background: #fff; border: 1px solid #ececec; border-radius: 16px; padding: 14px 18px; margin: 10px 0; box-shadow: var(--shadow); }
+    .faq summary { font-weight: 800; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--muted); }
+    .sec-h { text-align: center; margin: 46px 0 6px; }
+    .sec-lead { text-align: center; color: var(--muted); margin: 0 0 16px; }
+    .done-msg { display: none; background: #eef8f1; border: 1.5px solid var(--green); border-radius: 14px; padding: 14px 16px; color: #2d6a45; font-weight: 700; }
+    @media (max-width: 760px) { .why, .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .why, .steps { grid-template-columns: 1fr; } }
+  </style>
+  <style>
+    .deal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 auto; }
+    .deal > div { background: #fff; color: var(--ink); border: 1px solid #ececec; border-radius: 20px; padding: 20px 22px; box-shadow: var(--shadow); }
+    .deal h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .deal > div { text-align: left; }
+    .deal ul { margin: 0; padding: 0; list-style: none; }
+    .deal li { padding-left: 1.5em; position: relative; margin: 8px 0; line-height: 1.55; }
+    .deal .give li::before { content: "🎁"; position: absolute; left: 0; }
+    .deal .ask li::before { content: "🤝"; position: absolute; left: 0; }
+    .timeline { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 8px; }
+    .timeline div { background: #fff; color: var(--ink); border-radius: 16px; padding: 14px; text-align: center; box-shadow: var(--shadow); border: 1px solid #ececec; }
+    .timeline b { display: block; color: var(--accent-dark); font-size: 1.1rem; }
+    .timeline span { color: var(--muted); font-size: .92rem; }
+    .count { display: inline-block; background: #fff; color: var(--accent-dark); font-weight: 800; border-radius: 999px; padding: 4px 14px; margin-top: 12px; }
+    @media (max-width: 700px) { .deal { grid-template-columns: 1fr; } .timeline { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body class="home">
+
+  <header class="nav">
+    <a class="brand" href="../"><img src="../assets/favicon.png" alt="" width="32" height="32"> 蹦蹦慢慢故事屋</a>
+    <nav>
+      <a href="../">故事屋</a>
+      <a href="../treasure/">百寶箱<span class="nav-badge">免費</span></a>
+      <a href="../about/">認識我們</a>
+      <a href="../support/">加油站</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="scene scene-sm">
+      <img class="sc-star s1" src="../assets/star.svg" alt="">
+      <img class="sc-star s3" src="../assets/star.svg" alt="">
+      <div class="scene-inner">
+        <p class="scene-chip">📣 徵求中・只有 3 個名額</p>
+        <h1 class="scene-h1">徵求 3 個家庭<br>免費送你一個專屬故事</h1>
+        <p class="scene-lead">孩子最近遇到什麼小關卡嗎？不想上學、怕黑、要當哥哥姊姊了⋯⋯告訴我們，故事屋為他量身寫一個故事，讓他當主角。</p>
+        <div class="actions"><a class="btn primary" href="#apply">我想報名</a></div>
+        <p class="limit-note">⏳ 報名截止 <span id="deadline"></span>，入選家庭會收到 Email 通知</p>
+      </div>
+      <div class="hill hill-sm" aria-hidden="true"></div>
+    </section>
+
+    <section class="meadow">
+      <div class="wrap">
+        <p class="meadow-lead">故事屋是一位家長在家一集一集錄出來的。我們想開始為孩子寫「專屬故事」，正式開放前，先邀請 3 個家庭一起試試看。</p>
+
+        <h2 class="sec-h">這是一個交換 💛</h2>
+        <p class="sec-lead">我們送你一個故事，也請你幫我們一個小忙</p>
+        <div class="deal">
+          <div class="give">
+            <h3>我們送你</h3>
+            <ul>
+              <li>一個量身寫的故事，孩子是主角，用他的暱稱、他最愛的東西</li>
+              <li>故事陪他面對最近的小關卡</li>
+              <li>成為蹦蹦慢慢故事屋的正式一集，片尾說出孩子的暱稱謝謝他</li>
+              <li>上架時寄連結給你，在 Spotify、Apple Podcasts 都能隨時點開聽</li>
+            </ul>
+          </div>
+          <div class="ask">
+            <h3>請你幫我們</h3>
+            <ul>
+              <li>同意故事公開播出（只用暱稱，不用本名）</li>
+              <li>收到故事後一週內，給我們一段真實心得</li>
+              <li>如果願意，分享孩子聽故事時的反應（文字、錄音都可以）</li>
+              <li>同意我們把心得放在官網和社群</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 class="sec-h">怎麼進行</h2>
+        <div class="timeline">
+          <div><b>① 報名</b><span>填下方表單，說說孩子的小關卡</span></div>
+          <div><b>② 徵選</b><span id="tl2">截止後挑出 3 個家庭，寄信通知</span></div>
+          <div><b>③ 寫故事、錄音</b><span>約 2～3 週</span></div>
+          <div><b>④ 上架</b><span>寄上架通知給你，一週內回覆心得</span></div>
+        </div>
+
+        <h2 class="sec-h" id="apply">報名表</h2>
+        <p class="sec-lead">不是先搶先贏：我們會挑最適合寫成故事的 3 個家庭</p>
+        <form class="order" id="applyForm">
+          <label>孩子的暱稱 <small>故事裡會這樣叫他，請不要寫本名</small>
+            <input name="nick" required placeholder="例如：小寶、阿蹦">
+          </label>
+          <label>孩子大概的年紀
+            <select name="age" required>
+              <option value="">請選擇</option>
+              <option>2 歲以下</option><option>2～3 歲</option><option>3～4 歲</option><option>4～6 歲</option><option>6 歲以上</option>
+            </select>
+          </label>
+          <label>孩子最喜歡的東西 <small>玩具、動物、車子、食物、卡通角色都可以</small>
+            <input name="likes" required placeholder="例如：垃圾車、恐龍、草莓">
+          </label>
+          <label>孩子最近遇到的小關卡 <small>這題最重要，寫得越具體越好</small>
+            <textarea name="theme" required placeholder="例如：最近早上都哭著不想去學校，一直問媽媽會不會來接他"></textarea>
+          </label>
+          <label>家裡有什麼特別的小習慣或口頭禪嗎？ <small>選填，可能會被寫進故事裡</small>
+            <textarea name="detail" placeholder="例如：睡前一定要抱著小熊、每天都說「寶貝晚安」"></textarea>
+          </label>
+          <label>你的 Email <small>入選和上架通知會寄到這裡</small>
+            <input type="email" name="email" required placeholder="you@example.com">
+          </label>
+          <label>你的 Instagram 或 Threads 帳號 <small>選填，方便我們聯絡你</small>
+            <input name="social" placeholder="@">
+          </label>
+          <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400">
+            <input type="checkbox" required style="margin-top:4px"> 我了解入選後故事會公開播出、片尾會念出孩子的暱稱；收到故事後一週內回覆心得，並同意心得放在官網和社群。故事由故事屋依照報名內容創作，錄好後不提供修改。
+          </label>
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <button class="btn primary" type="submit" data-label="送出報名">送出報名</button>
+          <div class="done-msg" id="doneMsg">報名成功！謝謝你願意和我們分享孩子的故事 💛 截止後我們會寄信通知入選的家庭，沒有入選的家庭，正式開放時也會第一個通知你。</div>
+        </form>
+
+        <h2 class="sec-h">常見問題</h2>
+        <div class="faq">
+          <details><summary>真的完全免費嗎？</summary><p>對，完全免費。我們只請你在收到故事後給一段真實的心得。</p></details>
+          <details><summary>沒有入選怎麼辦？</summary><p>專屬故事正式開放時，會優先通知報名過的家庭。</p></details>
+          <details><summary>孩子的資料會怎麼使用？</summary><p>只用來寫這個故事和聯絡你，不會提供給任何人。故事裡只用暱稱，不會出現本名。</p></details>
+          <details><summary>故事多長？</summary><p>約 5～8 分鐘，剛好是睡前一個故事的長度。</p></details>
+        </div>
+        <p class="tagline meadow-note">還有其他問題？寫信給我們：<a href="mailto:hello@bengbengstory.com">hello@bengbengstory.com</a></p>
+      </div>
+    </section>
+
+    <section class="cream-sec road-only">
+      <div class="road" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>🏎️🚜 蹦蹦慢慢故事屋</p>
+    <p>
+      <a href="mailto:hello@bengbengstory.com">hello@bengbengstory.com</a> ·
+      <a data-link="instagram" href="#">Instagram</a> ·
+      <a data-link="firstory" href="#">Firstory</a>
+    </p>
+    <p class="small">© <span id="year"></span> 蹦蹦慢慢故事屋</p>
+  </footer>
+
+  <script src="../config.js?v=3"></script>
+  <script>
+    (function () {
+      var cfg = window.SITE_CONFIG || {};
+      document.querySelectorAll('[data-link]').forEach(function (el) {
+        var url = cfg[el.dataset.link];
+        if (url) { el.href = url; el.target = '_blank'; el.rel = 'noopener'; }
+        else { el.classList.add('soon'); el.removeAttribute('href'); }
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+      // 報名截止日：之後改成固定日期
+      var DEADLINE = '12/27（日）';
+      document.getElementById('deadline').textContent = DEADLINE;
+      function send(form, extra) {
+        var d = {};
+        new FormData(form).forEach(function (v, k) { if (k !== '_honey') d[k] = v; });
+        if (form._honey && form._honey.value) return Promise.resolve({ success: 'true' });
+        Object.keys(extra).forEach(function (k) { d[k] = extra[k]; });
+        d._template = 'table';
+        return fetch('https://formsubmit.co/ajax/hello@bengbengstory.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(d)
+        }).then(function (r) { return r.json(); });
+      }
+      function busy(form, on) {
+        var b = form.querySelector('button[type=submit]');
+        b.disabled = on; b.textContent = on ? '送出中⋯' : b.dataset.label;
+      }
+      document.getElementById('applyForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = this; busy(f, true);
+        send(f, {
+          _subject: '【徵求報名】' + f.nick.value,
+          _autoresponse: '謝謝你報名蹦蹦慢慢故事屋的專屬故事徵求！我們收到你的報名了 💛 報名截止後會寄信通知入選的家庭；沒有入選的話，專屬故事正式開放時也會第一個通知你。— 蹦蹦慢慢故事屋'
+        }).then(function (r) {
+          busy(f, false);
+          if (String(r.success) !== 'true') throw r;
+          f.querySelectorAll('label, .radio-row, button').forEach(function (el) { el.style.display = 'none'; });
+          document.getElementById('doneMsg').style.display = 'block';
+        }).catch(function () { busy(f, false); alert('送出失敗了，請再試一次，或直接寫信到 hello@bengbengstory.com'); });
+      });
+    })();
+  </script>
+</body>
+</html>
