@@ -463,6 +463,8 @@ a.card.entry h3 { margin: 0; }
 .meadow-note a { color: #fff; }
 .road-end { margin: 48px -6vw 0; }
 .cream-sec.road-only { padding: 0; }
+.cream-sec.road-only .road { margin: 0; }
+html, body { overflow-x: clip; }
 
 /* ---------- 故事列表 ---------- */
 .episodes { background: #F9EED9; padding: 64px 6vw 24px; text-align: center; }
