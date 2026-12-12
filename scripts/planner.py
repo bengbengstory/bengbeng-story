@@ -2,7 +2,7 @@
 """發文排程台：在自己電腦開一個只有自己看得到的網頁（http://127.0.0.1:8770），
 看有哪些貼文已備妥、拖到行事曆上排時間，按「儲存排程」就會更新 social/schedule.json 並推上 GitHub，
 之後由「排程發文」流程在時間到時自動發出。"""
-import datetime, glob, json, os, subprocess, sys, threading, webbrowser
+import datetime, glob, json, os, re, subprocess, sys, threading, webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,6 +35,24 @@ def local(url):
     return url.replace('https://bengbengstory.com', '') if url else ''
 
 
+def scripts():
+    """音檔/成品/EP*/EP*_故事大綱.md → 排程台上的「錄音稿」（音檔資料夾不進 git，只在這台電腦讀）"""
+    out = []
+    for f in sorted(glob.glob(os.path.join(ROOT, '音檔', '成品', 'EP*', 'EP*_故事大綱.md'))):
+        md = open(f, encoding='utf-8').read()
+        title = next((l[2:].strip() for l in md.splitlines() if l.startswith('# ')), os.path.basename(f))
+        m = re.search(r'預計上線：\s*(\d{1,2})/(\d{1,2})', md)
+        date = ''
+        if m:
+            today = datetime.datetime.now(TW).date()
+            mo, d = int(m.group(1)), int(m.group(2))
+            y = today.year + (1 if mo < today.month - 6 else 0)
+            date = f'{y}-{mo:02d}-{d:02d}'
+        ep = os.path.basename(os.path.dirname(f)).split('_')[0]
+        out.append({'ep': ep, 'title': title, 'date': date, 'md': md})
+    return out
+
+
 def state():
     posts = []
     for p in sorted(glob.glob(os.path.join(ROOT, 'social', '*.json'))):
@@ -47,7 +65,7 @@ def state():
         posts.append({'id': pid, 'title': c.get('title', pid), 'category': c.get('category', 'other'), 'kind': kind,
                       'thumb': local(c.get('cover') or (imgs[0] if imgs else '')), 'images': [local(u) for u in imgs],
                       'video': local(c.get('video', '')), 'captions': {k: c.get(k, '') for k in ('instagram', 'facebook', 'threads')}})
-    return {'posts': posts, 'schedule': load('schedule', []), 'posted': load('posted', []), 'stats': load('stats', []), 'hold': load('hold', []),
+    return {'posts': posts, 'scripts': scripts(), 'schedule': load('schedule', []), 'posted': load('posted', []), 'stats': load('stats', []), 'hold': load('hold', []),
             'now': datetime.datetime.now(TW).isoformat(timespec='minutes')}
 
 

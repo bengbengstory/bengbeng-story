@@ -34,6 +34,19 @@ dialog{border:none;border-radius:16px;padding:20px;max-width:760px;width:92vw;ba
 dialog::backdrop{background:rgba(30,30,50,.45)}.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.strip img,.strip video{height:200px;border-radius:10px}
 .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.caps pre{white-space:pre-wrap;font:12px/1.5 inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;max-height:260px;overflow:auto;margin:4px 0 0}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.sc{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;cursor:pointer}
+.sc:hover{border-color:var(--navy)}.sc .ep{background:var(--navy);color:#f9eed9;border-radius:8px;padding:4px 8px;font-weight:700;font-size:13px}
+.sc .t{font-weight:600;flex:1;line-height:1.35}.sc .d{font-size:12px;color:var(--mute);text-align:right;white-space:nowrap}
+.sc .d b{display:block;color:var(--reels);font-size:13px}
+dialog.read{max-width:880px;width:96vw;height:94vh;padding:0;overflow:hidden}
+.rbar{display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--navy);color:#f9eed9;position:sticky;top:0}
+.rbar .sp{flex:1}.rbar button{padding:4px 10px}
+.rbody{padding:20px 34px 80px;overflow:auto;height:calc(94vh - 52px);font-size:var(--fs,21px);line-height:1.85}
+.rbody h1{font-size:1.3em;margin:.2em 0 .6em;color:var(--navy)}.rbody h2{font-size:1.1em;margin:1.4em 0 .4em;padding-top:.6em;border-top:2px dashed var(--line);color:var(--navy)}
+.rbody h3{font-size:1em;margin:1.2em 0 .3em;color:var(--mute)}.rbody ul,.rbody ol{padding-left:1.3em;margin:.3em 0}.rbody li{margin:.25em 0}
+.rbody blockquote{margin:.5em 0;padding:.4em .8em;background:#fff3cf;border-left:5px solid #f6c448;border-radius:8px;font-weight:600}
+.rbody p.kid{background:#e8f4ec;border-left:5px solid var(--bts);padding:.4em .8em;border-radius:8px}
+.rbody p{margin:.4em 0}.rbody hr{border:none;border-top:1px solid var(--line);margin:1.5em 0}.rbody code{background:#eee;border-radius:4px;padding:0 4px;font-size:.85em}
 .stat{display:flex;gap:10px;margin-bottom:12px}.stat div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.stat b{font-size:22px;display:block}
 </style></head><body>
 <header><div><h1>發文排程台</h1><div class="sub">只有你的電腦看得到。貼文會自動排、自動發；你只要看一眼，有改動再按「儲存排程」。實際發出可能晚 5–30 分鐘。</div></div>
@@ -46,6 +59,7 @@ dialog::backdrop{background:rgba(30,30,50,.45)}.strip{display:flex;gap:8px;overf
  <h2 style="margin-top:16px">已發佈</h2><div id="done"></div>
 </section>
 <section>
+ <div class="panel" style="margin-bottom:16px"><h2>🎙️ 接下來要錄的稿</h2><div class="muted" style="margin-bottom:8px">點開就是大字的錄音稿，對著稿說就好，不用照唸。錄好的檔案放進「音檔」資料夾，其他交給 Claude。</div><div id="scripts"></div></div>
  <div class="panel" style="margin-bottom:16px"><h2>成果追蹤</h2><div class="muted">每天晚上 23:50 自動記一次追蹤人數。</div>
   <div class="stat" id="fol" style="margin-top:8px"></div><svg id="chart" viewBox="0 0 700 160" style="width:100%;height:160px"></svg><div id="months"></div></div>
  <div class="panel" style="margin-bottom:16px"><h2>每週建議節奏</h2>
@@ -94,7 +108,31 @@ function drawStats(){const st=S.stats||[];const last=st[st.length-1];
  const ms=Object.keys(byM).sort();
  $('months').innerHTML=`<table style="width:100%;font-size:13px;border-collapse:collapse;margin-top:6px"><tr style="color:#8a7b6b"><td>月份</td>${Object.keys(PL).map(k=>`<td>${PL[k][0]} 月成長</td>`).join('')}</tr>`+
   ms.map(m=>{const a=byM[m][0],b=byM[m][byM[m].length-1];return `<tr><td>${m}</td>${Object.keys(PL).map(k=>{const d=(a[k]!=null&&b[k]!=null)?b[k]-a[k]:null;return `<td>${d==null?'—':(d>=0?'+':'')+d}</td>`}).join('')}</tr>`}).join('')+'</table>'}
-function draw(){drawStats();
+function mdHtml(md){const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');
+ let h='',list=null;const close=()=>{if(list){h+=`</${list}>`;list=null}};
+ md.split('\n').forEach(l=>{let m;
+  if(m=l.match(/^(#{1,3}) (.*)/)){close();h+=`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`}
+  else if(/^---+$/.test(l.trim())){close();h+='<hr>'}
+  else if(m=l.match(/^\s*> ?(.*)/)){close();h+=`<blockquote>${inl(m[1])}</blockquote>`}
+  else if(m=l.match(/^\s*[-*] (.*)/)){if(list!=='ul'){close();h+='<ul>';list='ul'}h+=`<li>${inl(m[1])}</li>`}
+  else if(m=l.match(/^\s*\d+\. (.*)/)){if(list!=='ol'){close();h+='<ol>';list='ol'}h+=`<li>${inl(m[1])}</li>`}
+  else if(l.trim()){close();h+=`<p${l.trim().startsWith('👉')?' class="kid"':''}>${inl(l.trim())}</p>`}
+  else close()});close();return h}
+function readScript(sc){const dl=$('dlg');dl.className='read';
+ dl.innerHTML=`<div class="rbar"><b>${sc.ep}</b><span class="sp"></span><button id="rS">字小</button><button id="rL">字大</button><button id="rX">關閉</button></div><div class="rbody" id="rB"></div>`;
+ $('rB').innerHTML=mdHtml(sc.md);let fs=+(localStorage.fs||21);$('rB').style.setProperty('--fs',fs+'px');
+ const z=d=>{fs=Math.min(34,Math.max(15,fs+d));localStorage.fs=fs;$('rB').style.setProperty('--fs',fs+'px')};
+ $('rS').onclick=()=>z(-2);$('rL').onclick=()=>z(2);$('rX').onclick=()=>dl.close();dl.onclose=()=>dl.className='';dl.showModal()}
+function drawScripts(){const box=$('scripts');box.innerHTML='';const sc=S.scripts||[];
+ if(!sc.length){box.innerHTML='<div class="muted">目前沒有待錄的稿。</div>';return}
+ const today=new Date(S.now.slice(0,10)+'T00:00');
+ sc.forEach(x=>{const d=document.createElement('div');d.className='sc';let when='';
+  if(x.date){const dt=new Date(x.date+'T00:00'),n=Math.round((dt-today)/864e5),rec=new Date(dt);rec.setDate(dt.getDate()-2);
+   when=`<b>${n>0?'還有 '+n+' 天上線':n===0?'今天上線':'已過上線日'}</b>${dt.getMonth()+1}/${dt.getDate()} 上線・建議 ${rec.getMonth()+1}/${rec.getDate()} 前錄好`}
+  d.innerHTML=`<span class="ep">${x.ep}</span><span class="t"></span><span class="d">${when}</span>`;
+  d.querySelector('.t').textContent=x.title.replace(/^EP\d+｜/,'');d.onclick=()=>readScript(x);box.appendChild(d)})}
+function draw(){drawStats();drawScripts();
  const ready=S.posts.filter(p=>status(p.id)==='ready'),done=S.posts.filter(p=>status(p.id)==='done');
  $('cReady').textContent=ready.length;$('cSched').textContent=sched.length;$('cDone').textContent=done.length;
  $('ready').innerHTML='';ready.forEach(p=>$('ready').appendChild(card(p,true)));if(!ready.length)$('ready').innerHTML='<div class="muted">都排好了</div>';
