@@ -62,9 +62,18 @@
     .done-msg { display: none; background: #eef8f1; border: 1.5px solid var(--green); border-radius: 14px; padding: 14px 16px; color: #2d6a45; font-weight: 700; }
     @media (max-width: 760px) { .why, .steps { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 480px) { .why, .steps { grid-template-columns: 1fr; } }
+    /* 版面間距統一 */
+    .wrap { max-width: 780px; }
+    .meadow .sec-h { margin: 72px 0 8px; }
+    .meadow .sec-h:first-child, .letter + .sec-h { margin-top: 56px; }
+    .meadow .sec-lead { margin: 0 0 24px; }
+    .letter, form.order, .early-box, .plans { max-width: 100%; }
+    .why, .topics { margin-bottom: 0; }
+    .faq details { margin: 12px 0; }
+    .meadow-note { margin-top: 40px !important; }
   </style>
   <style>
-    .letter { position: relative; max-width: 640px; margin: 10px auto 6px; background: #FFFDF7; color: var(--ink); border-radius: 22px; padding: 34px 34px 26px; box-shadow: 0 6px 24px rgba(0,0,0,.08); text-align: left; transform: rotate(-.6deg); line-height: 1.85; border-top: 8px solid var(--accent); }
+    .letter { position: relative; max-width: 100%; box-sizing: border-box; margin: 10px auto 6px; background: #FFFDF7; color: var(--ink); border-radius: 22px; padding: 34px 34px 26px; box-shadow: 0 6px 24px rgba(0,0,0,.08); text-align: left; transform: rotate(-.6deg); line-height: 1.85; border-top: 8px solid var(--accent); }
     .letter p { margin: 0 0 12px; font-size: 1.05rem; }
     .letter-hi { font-size: 1.35rem !important; font-weight: 800; color: var(--accent-dark); }
     .letter b { color: var(--accent-dark); }
